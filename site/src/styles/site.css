@@ -176,6 +176,10 @@ main.page {
   gap: var(--mica-space-6);
   min-width: 0;
 }
+/* Let long commands scroll inside their box instead of widening the page. */
+.fact {
+  min-width: 0;
+}
 .fact h2 {
   font: var(--mica-type-h4);
   margin-bottom: var(--mica-space-2);
