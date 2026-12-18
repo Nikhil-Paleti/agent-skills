@@ -13,3 +13,4 @@ Personal skills for learning technical concepts, understanding code, and getting
 Adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 - [in-your-own-words](skills/in-your-own-words/SKILL.md): Restate a request in your own words and wait for the user to confirm it before starting. Runs only when invoked.
+- [bro](skills/bro/SKILL.md): Restate the last reply in plain words, shorter and without jargon. Runs only when invoked.
