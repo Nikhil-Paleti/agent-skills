@@ -1,0 +1,78 @@
+---
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { BRANCH, REPO, getSkills, type Skill } from "../lib/skills";
+
+export async function getStaticPaths() {
+  const skills = await getSkills();
+  return skills.map((skill) => ({ params: { name: skill.name }, props: { skill } }));
+}
+
+const { skill } = Astro.props as { skill: Skill };
+const { Content } = await render(skill.entry);
+const sourceLabel = skill.credit?.source?.replace(/^https?:\/\/(www\.)?/, "");
+---
+
+<Base title={`${skill.name} · Agent skills`} description={skill.description}>
+  <div class="page-head">
+    <p class="crumbs"><a href="/">Skills</a> / {skill.groupTitle}</p>
+    <h1 class="skill-name">{skill.name}</h1>
+    <p>{skill.description}</p>
+    <div class="badges">
+      <span class="badge">{skill.group}</span>
+      {skill.manualOnly && <span class="badge">Runs only when invoked</span>}
+      {skill.credit?.license && <span class="badge">{skill.credit.license}</span>}
+    </div>
+  </div>
+
+  <div class="facts">
+    <section class="fact">
+      <h2>How to run it</h2>
+      <p>Install every skill once from a clone of the repo:</p>
+      <pre><code>git clone {REPO}.git
+cd agent-skills
+./install.sh</code></pre>
+      <p>
+        That links each skill into <code>~/.claude/skills</code>, <code>~/.codex/skills</code> and
+        <code>~/.gemini/config/skills</code>.
+        {
+          skill.manualOnly
+            ? "This one runs only when you ask for it by name:"
+            : "Agents can pick it up on their own when a task fits, or you can ask for it by name:"
+        }
+      </p>
+      <ul>
+        <li>Claude Code: <code>/{skill.name}</code></li>
+        <li>Codex: <code>${skill.name}</code></li>
+      </ul>
+    </section>
+
+    {
+      skill.credit && (
+        <section class="fact">
+          <h2>Credit</h2>
+          <p>
+            Adapted from{" "}
+            {skill.credit.source ? <a href={skill.credit.source}>{sourceLabel}</a> : "an outside source"}
+            {skill.credit.author && <> by {skill.credit.author}</>}
+            {skill.credit.license && <>, under the {skill.credit.license} license</>}. See{" "}
+            <a href={`${REPO}/blob/${BRANCH}/THIRD_PARTY_NOTICES.md`}>
+              THIRD_PARTY_NOTICES.md
+            </a>
+            .
+          </p>
+        </section>
+      )
+    }
+  </div>
+
+  <article class="file">
+    <div class="file-head">
+      <code>{skill.path}</code>
+      <a href={skill.githubUrl}>View on GitHub</a>
+    </div>
+    <div class="file-body mica-prose">
+      <Content />
+    </div>
+  </article>
+</Base>

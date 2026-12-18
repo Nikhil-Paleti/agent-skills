@@ -1,0 +1,200 @@
+/* Layout for the skills site. Colors, type and spacing all come from mica. */
+
+.page {
+  width: 100%;
+  max-width: var(--mica-content-width);
+  margin: 0 auto;
+  padding: 0 var(--mica-space-5);
+}
+
+.site-header {
+  border-bottom: var(--mica-line-width) solid var(--mica-line);
+}
+.site-header .page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--mica-header-height);
+}
+.site-name {
+  font: var(--mica-type-label);
+  color: var(--mica-text);
+  text-decoration: none;
+}
+.site-link {
+  font: var(--mica-type-small);
+  color: var(--mica-text-2);
+}
+
+main.page {
+  padding-top: var(--mica-space-10);
+  padding-bottom: var(--mica-space-16);
+}
+
+.page-head {
+  display: grid;
+  gap: var(--mica-space-2);
+  margin-bottom: var(--mica-space-8);
+}
+.page-head p {
+  color: var(--mica-text-2);
+  max-width: 70ch;
+}
+
+/* Search */
+.search {
+  width: 100%;
+  height: var(--mica-control-md);
+  padding: 0 var(--mica-space-3);
+  border: var(--mica-line-width) solid var(--mica-line-strong);
+  border-radius: var(--mica-radius-md);
+  background: var(--mica-surface);
+  color: var(--mica-text);
+  font: var(--mica-type-body);
+  box-shadow: var(--mica-shadow-mini);
+}
+.search:hover {
+  border-color: var(--mica-line-hover);
+}
+.search:focus-visible {
+  outline: none;
+  box-shadow: var(--mica-focus-field);
+}
+.search-row {
+  position: relative;
+  margin-bottom: var(--mica-space-8);
+}
+.search-row kbd {
+  position: absolute;
+  right: var(--mica-space-3);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+/* Groups and rows */
+.group + .group {
+  margin-top: var(--mica-space-8);
+}
+.group h2 {
+  font: var(--mica-type-h4);
+  color: var(--mica-text-2);
+  margin-bottom: var(--mica-space-2);
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--mica-line-width) solid var(--mica-line);
+}
+.rows li {
+  border-bottom: var(--mica-line-width) solid var(--mica-line);
+}
+.rows a {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: var(--mica-space-4);
+  padding: var(--mica-space-3) var(--mica-space-2);
+  color: inherit;
+  text-decoration: none;
+}
+.rows a:hover {
+  background: var(--mica-hover);
+}
+.rows .name {
+  font-family: var(--mica-font-mono);
+  font-size: var(--mica-font-size-sm);
+  font-weight: var(--mica-weight-medium);
+  color: var(--mica-text);
+}
+.rows .desc {
+  color: var(--mica-text-2);
+}
+@media (max-width: 640px) {
+  .rows a {
+    grid-template-columns: 1fr;
+    gap: var(--mica-space-1);
+  }
+}
+.empty {
+  color: var(--mica-text-3);
+  padding: var(--mica-space-6) 0;
+}
+
+/* Skill page */
+.crumbs {
+  font: var(--mica-type-small);
+  color: var(--mica-text-3);
+}
+.crumbs a {
+  color: var(--mica-text-2);
+}
+.skill-name {
+  font-family: var(--mica-font-mono);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mica-space-2);
+}
+.badge {
+  font: var(--mica-type-caption);
+  padding: var(--mica-space-1) var(--mica-space-2);
+  border: var(--mica-line-width) solid var(--mica-line);
+  border-radius: var(--mica-radius-full);
+  color: var(--mica-text-2);
+}
+
+.facts {
+  display: grid;
+  gap: var(--mica-space-6);
+  margin-bottom: var(--mica-space-10);
+}
+.fact h2 {
+  font: var(--mica-type-h4);
+  margin-bottom: var(--mica-space-2);
+}
+.fact p,
+.fact li {
+  color: var(--mica-text-2);
+}
+.fact ul {
+  padding-left: var(--mica-space-5);
+}
+.fact pre {
+  margin-top: var(--mica-space-2);
+}
+
+.file {
+  border: var(--mica-line-width) solid var(--mica-line);
+  border-radius: var(--mica-radius-lg);
+  background: var(--mica-surface);
+}
+.file-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--mica-space-3);
+  padding: var(--mica-space-2) var(--mica-space-4);
+  border-bottom: var(--mica-line-width) solid var(--mica-line);
+  font: var(--mica-type-small);
+  color: var(--mica-text-2);
+}
+.file-head code {
+  overflow-wrap: anywhere;
+}
+.file-body {
+  padding: var(--mica-space-5) var(--mica-space-4);
+  font: var(--mica-type-body-lg);
+}
+
+/* Shiki: follow the system theme, as mica does. */
+.astro-code,
+.astro-code span {
+  background-color: transparent !important;
+}
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+}

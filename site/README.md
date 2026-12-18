@@ -1,0 +1,23 @@
+# Skills site
+
+A small Astro site that lists every skill in this repo, for
+skills.nikhilpaleti.com. At build time it reads every `skills/**/SKILL.md`,
+so a new skill shows up on the next build with no edits here.
+
+- `/` lists the skills grouped by folder, with a search box (name and
+  description).
+- `/<name>/` shows one skill: its description, how to run it, its credit
+  (from the `metadata` in its frontmatter) and the rendered `SKILL.md`.
+
+Styles come from [mica](https://github.com/Nikhil-Paleti/mica) (tokens, base
+and prose CSS), installed from its GitHub tag.
+
+```sh
+cd site
+npm ci
+npm run dev     # http://localhost:4321
+npm run build   # static files in site/dist
+```
+
+Group titles and order are set in `src/lib/skills.ts`. Skill names must be
+unique, as `install.sh` already requires; the build fails on a duplicate.
