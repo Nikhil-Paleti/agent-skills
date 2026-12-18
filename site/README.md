@@ -19,5 +19,7 @@ npm run dev     # http://localhost:4321
 npm run build   # static files in site/dist
 ```
 
+Deploy: [deploy/README.md](deploy/README.md).
+
 Group titles and order are set in `src/lib/skills.ts`. Skill names must be
 unique, as `install.sh` already requires; the build fails on a duplicate.

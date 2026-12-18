@@ -1,6 +1,7 @@
 # Agent skills
 
 Personal skills for learning technical concepts, understanding code, and getting project work done.
+Browse them at [skills.nikhilpaleti.com](https://skills.nikhilpaleti.com).
 
 ## Install
 
