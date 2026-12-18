@@ -116,6 +116,24 @@ execution; let the user's intent determine planning, learning, and action scope.
 Clarification ends when enough is known for the next sound action. Keep required
 checks while avoiding speculative work and repeated verification without reason.
 
+## Clarifying intent
+
+- [Lauren Tan: pstack in-your-own-words](https://github.com/backnotprop/pstack/blob/main/skills/in-your-own-words/SKILL.md)
+  (MIT; standalone mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)):
+  one sentence asking the agent to restate the user's goals and problem, with
+  model invocation disabled. Our skill keeps the name and the manual-only trigger,
+  and adds what to cover, exact constraints, and an explicit stop. The instructions
+  here are original.
+- [Latent Space: Why AI Agents Are Turning Into Bots](https://www.youtube.com/watch?v=wyM8cSv85hk)
+  (December 4, 2026): Lauren Tan, with Matt Palmer, calls in-your-own-words her
+  favorite skill because the bottleneck has become intent. Interview opinion.
+- [iurysza: readback](https://github.com/iurysza/agent-skills/blob/main/skills/readback/SKILL.md):
+  restates outcome, constraints, and open questions, then waits for confirmation.
+  A related design.
+- [pskoett: intent-framed-agent](https://github.com/pskoett/pskoett-ai-skills):
+  frames intent and scope before work and flags drift during it. We omit the drift
+  monitoring; a restatement ends when the user confirms or corrects it.
+
 ## Interpretation
 
 Use explanation-led and practice-led workflows as complementary defaults.
