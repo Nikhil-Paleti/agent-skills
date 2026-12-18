@@ -7,3 +7,4 @@ Personal skills for learning technical concepts, understanding code, and getting
 - [learn-codebase](skills/learn-codebase/SKILL.md): Follow a source-linked route through a repository or feature, one stop at a time.
 - [start-project](skills/start-project/SKILL.md): Turn a rough idea into a small, verifiable first result.
 - [do-project-task](skills/do-project-task/SKILL.md): Complete a defined fix, feature, or refactor in an existing project and check the result.
+- [in-your-own-words](skills/in-your-own-words/SKILL.md): Restate a request in your own words and wait for the user to confirm it before starting. Runs only when invoked.
