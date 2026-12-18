@@ -25,54 +25,56 @@ const sourceLabel = skill.credit?.source?.replace(/^https?:\/\/(www\.)?/, "");
     </div>
   </div>
 
-  <div class="facts">
-    <section class="fact">
-      <h2>How to run it</h2>
-      <p>Install every skill once from a clone of the repo:</p>
-      <pre><code>git clone {REPO}.git
+  <div class="skill-layout">
+    <div class="facts">
+      <section class="fact">
+        <h2>How to run it</h2>
+        <p>Install every skill once from a clone of the repo:</p>
+        <pre><code>git clone {REPO}.git
 cd agent-skills
 ./install.sh</code></pre>
-      <p>
-        That links each skill into <code>~/.claude/skills</code>, <code>~/.codex/skills</code> and
-        <code>~/.gemini/config/skills</code>.
-        {
-          skill.manualOnly
-            ? "This one runs only when you ask for it by name:"
-            : "Agents can pick it up on their own when a task fits, or you can ask for it by name:"
-        }
-      </p>
-      <ul>
-        <li>Claude Code: <code>/{skill.name}</code></li>
-        <li>Codex: <code>${skill.name}</code></li>
-      </ul>
-    </section>
+        <p>
+          That links each skill into <code>~/.claude/skills</code>, <code>~/.codex/skills</code> and
+          <code>~/.gemini/config/skills</code>.
+          {
+            skill.manualOnly
+              ? "This one runs only when you ask for it by name:"
+              : "Agents can pick it up on their own when a task fits, or you can ask for it by name:"
+          }
+        </p>
+        <ul>
+          <li>Claude Code: <code>/{skill.name}</code></li>
+          <li>Codex: <code>${skill.name}</code></li>
+        </ul>
+      </section>
 
-    {
-      skill.credit && (
-        <section class="fact">
-          <h2>Credit</h2>
-          <p>
-            Adapted from{" "}
-            {skill.credit.source ? <a href={skill.credit.source}>{sourceLabel}</a> : "an outside source"}
-            {skill.credit.author && <> by {skill.credit.author}</>}
-            {skill.credit.license && <>, under the {skill.credit.license} license</>}. See{" "}
-            <a href={`${REPO}/blob/${BRANCH}/THIRD_PARTY_NOTICES.md`}>
-              THIRD_PARTY_NOTICES.md
-            </a>
-            .
-          </p>
-        </section>
-      )
-    }
+      {
+        skill.credit && (
+          <section class="fact">
+            <h2>Credit</h2>
+            <p>
+              Adapted from{" "}
+              {skill.credit.source ? <a href={skill.credit.source}>{sourceLabel}</a> : "an outside source"}
+              {skill.credit.author && <> by {skill.credit.author}</>}
+              {skill.credit.license && <>, under the {skill.credit.license} license</>}. See{" "}
+              <a href={`${REPO}/blob/${BRANCH}/THIRD_PARTY_NOTICES.md`}>
+                THIRD_PARTY_NOTICES.md
+              </a>
+              .
+            </p>
+          </section>
+        )
+      }
+    </div>
+
+    <article class="file">
+      <div class="file-head">
+        <code>{skill.path}</code>
+        <a href={skill.githubUrl}>View on GitHub</a>
+      </div>
+      <div class="file-body mica-prose">
+        <Content />
+      </div>
+    </article>
   </div>
-
-  <article class="file">
-    <div class="file-head">
-      <code>{skill.path}</code>
-      <a href={skill.githubUrl}>View on GitHub</a>
-    </div>
-    <div class="file-body mica-prose">
-      <Content />
-    </div>
-  </article>
 </Base>
