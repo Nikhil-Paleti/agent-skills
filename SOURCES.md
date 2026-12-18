@@ -134,6 +134,15 @@ checks while avoiding speculative work and repeated verification without reason.
   frames intent and scope before work and flags drift during it. We omit the drift
   monitoring; a restatement ends when the user confirms or corrects it.
 
+## Plain language
+
+- [Lauren Tan: pstack bro](https://github.com/backnotprop/pstack/blob/main/skills/bro/SKILL.md)
+  (MIT; standalone mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)):
+  two sentences asking the agent to restate its last message simply, without
+  jargon, with model invocation disabled. Our skill keeps the name and the
+  manual-only trigger, and adds what must survive the rewrite and an explicit
+  stop. Our wording adapts the original.
+
 ## Interpretation
 
 Use explanation-led and practice-led workflows as complementary defaults.
