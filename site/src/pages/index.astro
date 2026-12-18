@@ -1,0 +1,84 @@
+---
+import Base from "../layouts/Base.astro";
+import { byGroup, getSkills } from "../lib/skills";
+
+const skills = await getSkills();
+const groups = byGroup(skills);
+const description =
+  "Nikhil's skills for Claude Code, Codex and Antigravity: learning, project work and prompts adapted from pstack.";
+---
+
+<Base title="Agent skills" description={description}>
+  <div class="page-head">
+    <h1>Agent skills</h1>
+    <p>{description} {skills.length} skills in {groups.length} groups.</p>
+  </div>
+
+  <div class="search-row">
+    <label for="q" class="mica-visually-hidden">Search skills</label>
+    <input
+      id="q"
+      class="search"
+      type="search"
+      placeholder="Search by name or description"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <kbd>/</kbd>
+  </div>
+
+  {
+    groups.map((g) => (
+      <section class="group" data-group>
+        <h2>{g.title}</h2>
+        <ul class="rows">
+          {g.skills.map((s) => (
+            <li data-search={`${s.name} ${s.description}`.toLowerCase()}>
+              <a href={`/${s.name}/`}>
+                <span class="name">{s.name}</span>
+                <span class="desc">{s.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="empty" id="empty" hidden>No skills match.</p>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>("#q")!;
+  const empty = document.querySelector<HTMLElement>("#empty")!;
+  const groups = [...document.querySelectorAll<HTMLElement>("[data-group]")];
+
+  function filter() {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const group of groups) {
+      let inGroup = 0;
+      for (const row of group.querySelectorAll<HTMLElement>("[data-search]")) {
+        const hit = words.every((w) => row.dataset.search!.includes(w));
+        row.hidden = !hit;
+        if (hit) inGroup++;
+      }
+      group.hidden = inGroup === 0;
+      shown += inGroup;
+    }
+    empty.hidden = shown > 0;
+  }
+
+  input.addEventListener("input", filter);
+  document.addEventListener("keydown", (e) => {
+    const target = e.target as HTMLElement;
+    if (e.key === "/" && !target.closest("input, textarea, [contenteditable]")) {
+      e.preventDefault();
+      input.focus();
+    }
+    if (e.key === "Escape" && target === input) {
+      input.value = "";
+      filter();
+    }
+  });
+  filter();
+</script>
