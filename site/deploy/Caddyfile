@@ -1,0 +1,13 @@
+# skills.nikhilpaleti.com: static files, public, no login. Add this site to
+# the server's Caddyfile next to nikhilpaleti.com's. Caddy gets the HTTPS
+# certificate on its own once DNS points here.
+
+skills.nikhilpaleti.com {
+	encode zstd gzip
+	root * /var/www/skills.nikhilpaleti.com
+	file_server
+
+	# Fonts and built CSS/JS have hashed names, so they can be cached for good.
+	@assets path /_astro/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+}
