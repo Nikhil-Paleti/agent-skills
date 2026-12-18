@@ -5,7 +5,7 @@
 Source: [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)
 (standalone mirror: [backnotprop/pstack](https://github.com/backnotprop/pstack)).
 
-Skills here adapted from pstack: in-your-own-words, bro.
+Skills here adapted from pstack: in-your-own-words, bro, sharpen.
 
 ```
 MIT License

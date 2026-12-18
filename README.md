@@ -14,3 +14,4 @@ Adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/p
 
 - [in-your-own-words](skills/in-your-own-words/SKILL.md): Restate a request in your own words and wait for the user to confirm it before starting. Runs only when invoked.
 - [bro](skills/bro/SKILL.md): Restate the last reply in plain words, shorter and without jargon. Runs only when invoked.
+- [sharpen](skills/sharpen/SKILL.md): Make a task deeper, not bigger, and rewrite the prompt to ask for that. Runs only when invoked.

@@ -143,6 +143,16 @@ checks while avoiding speculative work and repeated verification without reason.
   manual-only trigger, and adds what must survive the rewrite and an explicit
   stop. Our wording adapts the original.
 
+## Deepening a task
+
+- [Lauren Tan: pstack sharpen](https://github.com/backnotprop/pstack/blob/main/skills/sharpen/SKILL.md)
+  (MIT; standalone mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)):
+  four questions about what a top professional would do, then a rewritten prompt
+  that prototypes testable choices and leaves preference choices to the user,
+  with model invocation disabled. Our skill keeps the name, the questions, and
+  the manual-only trigger, and adds which request to use and an explicit stop
+  after the rewrite. Our wording adapts the original.
+
 ## Interpretation
 
 Use explanation-led and practice-led workflows as complementary defaults.
