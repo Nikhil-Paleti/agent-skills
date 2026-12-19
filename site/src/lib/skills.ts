@@ -8,6 +8,9 @@ const GROUP_TITLES: Record<string, string> = {
   pstack: "From pstack",
 };
 
+// Names used by the site's own pages, so no skill can have them.
+const RESERVED = ["fields"];
+
 // Groups listed first, in this order. Others follow alphabetically.
 const GROUP_ORDER = ["learning", "projects", "pstack"];
 
@@ -69,6 +72,7 @@ export async function getSkills(): Promise<Skill[]> {
 
   const seen = new Map<string, string>();
   for (const s of skills) {
+    if (RESERVED.includes(s.name)) throw new Error(`Skill name "${s.name}" is taken by a site page: ${s.path}`);
     const other = seen.get(s.name);
     if (other) throw new Error(`Duplicate skill name "${s.name}": ${other} and ${s.path}`);
     seen.set(s.name, s.path);

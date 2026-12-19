@@ -28,7 +28,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <header class="site-header">
       <div class="page">
         <a class="site-name" href="/">Agent skills</a>
-        <a class="site-link" href={REPO}>GitHub</a>
+        <nav class="site-nav">
+          <a class="site-link" href="/fields/">Fields</a>
+          <a class="site-link" href={REPO}>GitHub</a>
+        </nav>
       </div>
     </header>
     <main class="page">
