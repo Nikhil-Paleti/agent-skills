@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Docs"
+  short_description: "Write a doc that does one job for one reader"
+  default_prompt: "Use $write-docs to document this for the right reader."

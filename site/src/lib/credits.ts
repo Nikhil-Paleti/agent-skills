@@ -26,4 +26,6 @@ export const CREDITS: Record<string, Credit> = {
   "regression-test": { label: SWE_LABEL, source: `${SWE_BOOK}/ch12.html`, author: SWE_EDITORS },
   "integration-test": { label: SWE_LABEL, source: `${SWE_BOOK}/ch14.html`, author: SWE_EDITORS },
   "review-tests": { label: SWE_LABEL, source: `${SWE_BOOK}/toc.html`, author: SWE_EDITORS },
+  "write-docs": { label: SWE_LABEL, source: `${SWE_BOOK}/ch10.html`, author: SWE_EDITORS },
+  "review-docs": { label: SWE_LABEL, source: `${SWE_BOOK}/ch10.html`, author: SWE_EDITORS },
 };
