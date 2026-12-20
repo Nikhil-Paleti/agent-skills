@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unit Test"
+  short_description: "One behavior per test, real code, doubles only at edges"
+  default_prompt: "Use $unit-test to write focused unit tests for this code."

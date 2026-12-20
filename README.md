@@ -41,6 +41,8 @@ Built on the testing chapters of [Software Engineering at Google](https://abseil
 and Google's Testing on the Toilet posts, in our own words (see [SOURCES.md](SOURCES.md)).
 
 - [pick-a-test](skills/testing/pick-a-test/SKILL.md): Decide which kind of test to write, with the kinds explained in plain words.
+- [unit-test](skills/testing/unit-test/SKILL.md): Write focused unit tests through the public API, with doubles only at outside edges.
+- [regression-test](skills/testing/regression-test/SKILL.md): Reproduce a bug as a failing test first, then fix it and keep the test.
 - [testing-rules](skills/testing/testing-rules/SKILL.md): Rules every test follows: one behavior per test, real code before mocks, no logic in tests.
 
 ## From pstack
