@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Code"
+  short_description: "Review a change for bugs, clarity and fit, and report back"
+  default_prompt: "Use $review-code to review this change and give me the review."

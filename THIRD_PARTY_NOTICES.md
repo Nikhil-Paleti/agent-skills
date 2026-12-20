@@ -34,8 +34,9 @@ SOFTWARE.
 ## Software Engineering at Google and Testing on the Toilet
 
 The testing skills (testing-rules, pick-a-test and the skills beside them in
-skills/testing) and the docs skills (write-docs and review-docs in skills/docs)
-are based on ideas from
+skills/testing), the docs skills (write-docs and review-docs in skills/docs)
+and the change skills (review-code and split-change in skills/changes) are
+based on ideas from
 [Software Engineering at Google](https://abseil.io/resources/swe-book/html/toc.html),
 edited by Titus Winters, Tom Manshreck and Hyrum Wright, whose online edition is
 licensed [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/),

@@ -17,9 +17,9 @@ cd agent-skills
 - **testing:** testing-rules, pick-a-test, unit-test, regression-test, integration-test, review-tests
 - **docs:** write-docs, review-docs
 - **debugging:** regression-test
-- **code review:** repo-walkthrough, review-tests, review-docs
-- **planning:** start-project, pick-a-test, in-your-own-words, sharpen
-- **coding:** learn-codebase, start-project, do-project-task, testing-rules, unit-test, regression-test, integration-test
+- **code review:** repo-walkthrough, review-code, review-tests, review-docs
+- **planning:** start-project, split-change, pick-a-test, in-your-own-words, sharpen
+- **coding:** learn-codebase, start-project, do-project-task, review-code, split-change, testing-rules, unit-test, regression-test, integration-test
 - **communication:** bro, in-your-own-words, write-docs
 - **prompting:** sharpen
 
