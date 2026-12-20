@@ -1,0 +1,4 @@
+interface:
+  display_name: "Integration Test"
+  short_description: "Real parts together, fakes only for outside services"
+  default_prompt: "Use $integration-test to test how these parts work together."

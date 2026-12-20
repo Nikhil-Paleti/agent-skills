@@ -43,6 +43,8 @@ and Google's Testing on the Toilet posts, in our own words (see [SOURCES.md](SOU
 - [pick-a-test](skills/testing/pick-a-test/SKILL.md): Decide which kind of test to write, with the kinds explained in plain words.
 - [unit-test](skills/testing/unit-test/SKILL.md): Write focused unit tests through the public API, with doubles only at outside edges.
 - [regression-test](skills/testing/regression-test/SKILL.md): Reproduce a bug as a failing test first, then fix it and keep the test.
+- [integration-test](skills/testing/integration-test/SKILL.md): Test real parts together, faking only services you don't control.
+- [review-tests](skills/testing/review-tests/SKILL.md): Review tests and flag the ones that wouldn't catch a bug, test too much at once, or mock the wrong thing.
 - [testing-rules](skills/testing/testing-rules/SKILL.md): Rules every test follows: one behavior per test, real code before mocks, no logic in tests.
 
 ## From pstack

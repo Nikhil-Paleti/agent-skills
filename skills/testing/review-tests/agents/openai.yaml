@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Tests"
+  short_description: "Find tests that wouldn't catch a bug, and fix them"
+  default_prompt: "Use $review-tests to review these tests and say which ones would miss a real bug."
