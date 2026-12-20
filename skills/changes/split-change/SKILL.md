@@ -42,7 +42,7 @@ land or revert on its own. Main must build and pass tests after every merge.
 ## Stacked PRs
 
 - Branch each piece from the one before; base each PR on that branch, not
-  main. Name branches so the order shows, such as `topic/01-add-helper`.
+  main. Name branches so the order shows.
 - In each description, say where it sits ("2 of 4, after #12") and what the
   stack is for, so a reviewer can start anywhere.
 - Run the build and tests on every branch, not just the top one.
