@@ -71,7 +71,7 @@ main.page {
 .search-row {
   position: relative;
   max-width: 640px;
-  margin-bottom: var(--mica-space-8);
+  margin-bottom: var(--mica-space-4);
 }
 .search-row kbd {
   position: absolute;
@@ -80,7 +80,7 @@ main.page {
   translate: 0 -50%;
 }
 
-/* Groups and rows */
+/* Fields-page groups and skill rows */
 .group + .group {
   margin-top: var(--mica-space-8);
 }
@@ -304,4 +304,79 @@ main.page {
 }
 .sources li {
   color: var(--mica-text-2);
+}
+
+/* Tag filter chips on the home page. Pressed chip takes the accent. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mica-space-2);
+  margin-bottom: var(--mica-space-6);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--mica-control-sm);
+  padding: 0 var(--mica-space-3);
+  border: var(--mica-line-width) solid var(--mica-line-strong);
+  border-radius: var(--mica-radius-full);
+  background: var(--mica-surface);
+  color: var(--mica-text-2);
+  font: var(--mica-type-small);
+  font-weight: var(--mica-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--mica-duration-fast) var(--mica-ease),
+    color var(--mica-duration-fast) var(--mica-ease);
+}
+.chip:hover {
+  border-color: var(--mica-line-hover);
+  background: var(--mica-hover);
+  color: var(--mica-text);
+}
+.chip:focus-visible {
+  outline: var(--mica-focus-outline);
+  outline-offset: var(--mica-focus-offset);
+}
+.chip[aria-pressed="true"] {
+  border-color: var(--mica-accent);
+  background: var(--mica-accent);
+  color: var(--mica-on-accent);
+}
+.chip-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* Tags and source label at the bottom of each card. */
+.rows .card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mica-space-1);
+  margin-top: auto;
+  padding-top: var(--mica-space-1);
+}
+.rows .tag,
+.rows .from {
+  font: var(--mica-type-caption);
+  padding: 2px var(--mica-space-2);
+  border-radius: var(--mica-radius-full);
+}
+.rows .tag {
+  background: var(--mica-accent-soft);
+  color: var(--mica-text-2);
+}
+.rows .from {
+  border: var(--mica-line-width) solid var(--mica-line);
+  color: var(--mica-text-3);
+}
+.tag-link {
+  text-decoration: none;
+}
+.tag-link:hover {
+  border-color: var(--mica-line-hover);
+  color: var(--mica-text);
 }
