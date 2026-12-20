@@ -1,6 +1,7 @@
 ---
 name: search-code
 description: Search code with Scout, an indexed regex search that is much faster than grep in big repos and can find files, folders, definitions and call sites directly. Use whenever you need to find code, a file, a folder, where something is defined or who calls it, and fall back to rg or grep when Scout isn't installed.
+compatibility: Needs scout; falls back to rg without it.
 ---
 
 # Search Code
