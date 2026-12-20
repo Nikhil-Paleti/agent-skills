@@ -50,10 +50,20 @@ commit 0b2f05e.
 Copyright 2026 Google LLC. Licensed under the Apache License, Version 2.0. The
 full license text is in
 [skills/google/repo-walkthrough/LICENSE](skills/google/repo-walkthrough/LICENSE).
-Each copied file keeps its original copyright and license header. Files we
-changed say so under that header (SKILL.md and references/data-schema.md say so
-at the end). Our changes: website only. We removed the narration (Gemini TTS,
+Each copied file keeps its original copyright and license header. Scripts and
+the template we changed say so under that header. SKILL.md and
+references/data-schema.md are read by agents, so their change notes live in
+[skills/google/repo-walkthrough/CHANGES.md](skills/google/repo-walkthrough/CHANGES.md)
+instead. Our changes: website only. We removed the narration (Gemini TTS,
 browser speech, cues) and MP4 video code, flags and prerequisites, deleted
 scripts/generate_live_audio.mjs, scripts/render_video.mjs and
 scripts/render_video.sh, rewrote SKILL.md to match, and added SKILL.md
-metadata and agents/openai.yaml.
+frontmatter and agents/openai.yaml.
+
+## Where credit lives
+
+Skill files that agents read (SKILL.md, agents/openai.yaml and the reference
+files a skill points to) carry no credit or change notes, so they don't fill an
+agent's context. Credit lives in this file, [SOURCES.md](SOURCES.md), the
+README and each copied skill's LICENSE or CHANGES file, and the skills site
+reads it from site/src/lib/credits.ts.

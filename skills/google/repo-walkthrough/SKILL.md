@@ -10,9 +10,6 @@ compatibility: >-
   Needs Python 3, Node.js 20.11+ and a browser. The gh CLI is needed only for
   private GitHub repositories. No API keys.
 metadata:
-  source: https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough
-  author: Google LLC
-  license: Apache-2.0
   version: "1.0.0"
 ---
 
@@ -114,11 +111,3 @@ browser where it can; otherwise give the user the path.
 The site is static: `index.html` and `data.js` can be copied anywhere and
 opened from disk or served as plain files. It loads fonts from Google Fonts
 and works without them.
-
----
-
-Adapted from Google's repo-walkthrough skill in
-[GoogleCloudPlatform/devrel-demos](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough)
-(Apache-2.0). Changes: website only. Narration (Gemini TTS, browser speech,
-cues) and the MP4 video mode were removed, along with their flags and
-prerequisites, and this file was rewritten to match.

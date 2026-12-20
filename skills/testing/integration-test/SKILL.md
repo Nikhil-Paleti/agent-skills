@@ -1,9 +1,6 @@
 ---
 name: integration-test
 description: Write integration tests that run real parts together - your code with a real database, file or wire format, HTTP layer, queue or another of your own modules - faking only services you don't control. Use when the risk is in wiring, queries, serialization, config or the contract between parts, or when pick-a-test chose an integration test. Follows testing-rules.
-metadata:
-  source: https://abseil.io/resources/swe-book/html/ch14.html
-  author: Titus Winters, Tom Manshreck, Hyrum Wright (eds.)
 ---
 
 # Write an Integration Test

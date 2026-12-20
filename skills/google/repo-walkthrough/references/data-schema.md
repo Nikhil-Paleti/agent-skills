@@ -98,8 +98,3 @@ window.WALKTHROUGH_DATA = {
     `__init__.py`, `_workflow.py`, `cli_tools_click.py`).
 4.  **Formatting**: `title`, `summary`, `role` and edge `detail` accept
     `` `code` `` and `**bold**`; everything else is shown as plain text.
-
----
-
-Adapted from Google's repo-walkthrough skill in GoogleCloudPlatform/devrel-demos
-(Apache-2.0). Changes: removed the narration, cue and audio fields and rules.

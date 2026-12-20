@@ -1,9 +1,6 @@
 ---
 name: pick-a-test
 description: Decide which kind of test to write, and explain the kinds in plain words. Use before writing tests for new code, a bug fix or untested code you are about to change, and when the user isn't sure whether they need a unit, integration, regression or end-to-end test. Hands off to unit-test, regression-test or integration-test.
-metadata:
-  source: https://abseil.io/resources/swe-book/html/ch11.html
-  author: Titus Winters, Tom Manshreck, Hyrum Wright (eds.)
 ---
 
 # Pick a Test

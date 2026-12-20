@@ -1,9 +1,6 @@
 ---
 name: regression-test
 description: Fix a bug test-first - reproduce it as a test that fails for the right reason, then fix it, and keep the test so the bug can't come back. Use when fixing a reported or discovered bug, or when asked for a test that guards against a past bug. Follows testing-rules.
-metadata:
-  source: https://abseil.io/resources/swe-book/html/ch12.html
-  author: Titus Winters, Tom Manshreck, Hyrum Wright (eds.)
 ---
 
 # Write a Regression Test

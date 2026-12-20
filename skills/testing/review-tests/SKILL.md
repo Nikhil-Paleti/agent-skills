@@ -1,9 +1,6 @@
 ---
 name: review-tests
 description: Review tests that someone else or an agent wrote - find the ones that would still pass if the code broke, test several things at once, mock the wrong thing, or are brittle or flaky, and say how to fix each. Use when reviewing a PR or diff that adds or changes tests, or when asked whether a test suite is any good. Follows testing-rules.
-metadata:
-  source: https://abseil.io/resources/swe-book/html/toc.html
-  author: Titus Winters, Tom Manshreck, Hyrum Wright (eds.)
 ---
 
 # Review Tests

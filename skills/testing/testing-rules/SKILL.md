@@ -1,9 +1,6 @@
 ---
 name: testing-rules
 description: The rules every automated test follows, whatever its kind - one behavior per test, real code before fakes before mocks, never a double for the code under test, no logic in tests, and failures that explain themselves. Load it whenever you write, change or review tests. pick-a-test, unit-test, regression-test, integration-test and review-tests all build on it.
-metadata:
-  source: https://abseil.io/resources/swe-book/html/toc.html
-  author: Titus Winters, Tom Manshreck, Hyrum Wright (eds.)
 ---
 
 # Testing rules

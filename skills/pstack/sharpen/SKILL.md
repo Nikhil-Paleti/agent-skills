@@ -2,10 +2,6 @@
 name: sharpen
 description: Make the user's task deeper, not bigger, by asking what a top professional would do, then rewrite the prompt to ask for that. Runs only when the user invokes it by name, such as /sharpen or $sharpen; never start it on your own.
 disable-model-invocation: true
-metadata:
-  source: https://github.com/backnotprop/pstack/tree/main/skills/sharpen
-  author: Lauren Tan
-  license: MIT
 ---
 
 # Sharpen

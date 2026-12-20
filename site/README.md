@@ -10,7 +10,8 @@ so a new skill shows up on the next build with no edits here.
   Claude Code, Codex and Antigravity uses it. The list is in
   `src/lib/fields.ts`, with links to the docs it came from.
 - `/<name>/` shows one skill: its description, how to run it, its credit
-  (from the `metadata` in its frontmatter) and the rendered `SKILL.md`.
+  (from `src/lib/credits.ts`, kept out of `SKILL.md` so agents don't read it)
+  and the rendered `SKILL.md`.
 
 Styles come from [mica](https://github.com/Nikhil-Paleti/mica) (tokens, base
 and prose CSS), installed from its GitHub tag.
