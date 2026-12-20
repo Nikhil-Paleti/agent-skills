@@ -1,9 +1,6 @@
 ---
 name: unit-test
 description: Write unit tests for a function, class or module - one behavior per test, through the public API, with real collaborators and doubles only at outside edges like the network or clock. Use when adding or changing unit tests, or when pick-a-test chose a unit test. Follows testing-rules.
-metadata:
-  source: https://abseil.io/resources/swe-book/html/ch12.html
-  author: Titus Winters, Tom Manshreck, Hyrum Wright (eds.)
 ---
 
 # Write a Unit Test

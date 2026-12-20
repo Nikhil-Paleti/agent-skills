@@ -219,7 +219,7 @@ export const GROUPS: FieldGroup[] = [
       },
       {
         name: "metadata",
-        what: "Any extra key-value notes. This site reads source, author and license from it to credit copied skills.",
+        what: "Any extra key-value notes.",
         example: "metadata:\n  author: Lauren Tan",
         tools: [],
       },

@@ -2,10 +2,6 @@
 name: in-your-own-words
 description: Restate the user's request in your own words (goal, what done looks like, scope, constraints, and open assumptions), then stop until the user confirms or corrects it. Runs only when the user invokes it by name, such as /in-your-own-words or $in-your-own-words; never start it on your own.
 disable-model-invocation: true
-metadata:
-  source: https://github.com/backnotprop/pstack/tree/main/skills/in-your-own-words
-  author: Lauren Tan
-  license: MIT
 ---
 
 # In Your Own Words

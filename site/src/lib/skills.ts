@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { CREDITS, type Credit } from "./credits";
 
 export const REPO = "https://github.com/Nikhil-Paleti/agent-skills";
 export const BRANCH = "master";
@@ -26,7 +27,7 @@ export type Skill = {
   path: string;
   githubUrl: string;
   manualOnly: boolean;
-  credit?: { source?: string; author?: string; license?: string };
+  credit?: Credit;
 };
 
 function titleCase(word: string): string {
@@ -53,11 +54,7 @@ export async function getSkills(): Promise<Skill[]> {
     const parts = entry.id.split("/");
     const group = parts.slice(0, -2).join("/") || "other";
     const path = `skills/${entry.id}`;
-    const meta = entry.data.metadata;
-    const credit =
-      meta && (meta.source || meta.author || meta.license)
-        ? { source: meta.source, author: meta.author, license: meta.license }
-        : undefined;
+    const credit = CREDITS[entry.data.name];
     return {
       entry,
       name: entry.data.name,
@@ -70,6 +67,10 @@ export async function getSkills(): Promise<Skill[]> {
       credit,
     };
   });
+
+  for (const name of Object.keys(CREDITS)) {
+    if (!skills.some((s) => s.name === name)) throw new Error(`credits.ts names "${name}", but no skill has that name`);
+  }
 
   const seen = new Map<string, string>();
   for (const s of skills) {

@@ -2,10 +2,6 @@
 name: bro
 description: Restate your last reply in plain, human language, simpler and shorter, with no jargon. Runs only when the user invokes it by name, such as /bro or $bro; never start it on your own.
 disable-model-invocation: true
-metadata:
-  source: https://github.com/backnotprop/pstack/tree/main/skills/bro
-  author: Lauren Tan
-  license: MIT
 ---
 
 # Bro
