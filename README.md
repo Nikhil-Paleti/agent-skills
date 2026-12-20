@@ -59,4 +59,4 @@ Adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/p
 
 Adapted from Google's [repo-walkthrough](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough) (Apache-2.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
-- [repo-walkthrough](skills/google/repo-walkthrough/SKILL.md): Turn a repository or git diff into an interactive architecture map you can click through.
+- [repo-walkthrough](skills/google/repo-walkthrough/SKILL.md): Turn a repository or git diff into an interactive architecture map you can click through. Website only, no narration or video.

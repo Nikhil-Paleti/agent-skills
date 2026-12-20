@@ -72,49 +72,34 @@ window.WALKTHROUGH_DATA = {
       focusNode: "init",
       activeNodes: ["init", "runner", "agent"],
       activeEdges: ["init>runner"],
-      cues: [
-        { at: 0.00, phrase: "At the entry layer, init.py", nodes: ["init"], focus: "init" },
-        { at: 0.42, phrase: "delegates execution to runner.py", nodes: ["runner"], focus: "runner" },
-        { at: 0.76, phrase: "which coordinates agent.py", nodes: ["agent"], focus: "agent" }
-      ],
-      audio: "audio/step-1.wav",
-      summary: "UI text with `code` backticks and exact filenames like `__init__.py` explaining what transforms here and where it flows next.",
-      narration: "At the entry layer, init.py exposes the public package interface and delegates execution to runner.py, which coordinates agent.py to process each turn."
+      summary: "UI text with `code` backticks and exact filenames like `__init__.py` explaining what transforms here and where it flows next."
     }
   ]
 };
 ```
 
-## 3. Step, Narration & Cue Synchronization Rules
+## 3. Step Rules
 
 1.  **Transformation & Downstream Impact Over Code Syntax**:
-    -   Write `role`, `summary`, and `narration` for a reader/listener who is
-        new to the codebase: explain **what transformation happens in each
-        file** and **how its output gets used down the line**, organized file by
-        file.
+    -   Write `role` and `summary` for a reader who is new to the codebase:
+        explain **what transformation happens in each file** and **how its
+        output gets used down the line**, organized file by file.
     -   Avoid reciting raw SQL/code syntax, full internal table identifiers, or
-        model endpoint strings in `narration` (keep exact code details in
-        `snippet` where the viewer can inspect them visually).
+        model endpoint strings in `summary` (keep exact code details in
+        `snippet` where the viewer can inspect them).
 2.  **Step 1 (`step: 1`) Full Overview & Steps 2..N Focused Clusters**:
-    -   Step 1 automatically uses the full 5-layer camera (`FULL_VB`) so all
-        left section headers and the entire graph are visible.
+    -   Step 1 is the overview of the whole graph.
     -   For Steps 2..N, keep `activeNodes` to the 2-5 connected nodes actually
-        discussed in that step's narration so `computeStepCamera` frames them
-        cleanly.
-3.  **Exact Narration-to-Cue Synchronization**:
-    -   Order `cues` in the exact chronological sequence files are spoken in
-        `narration`.
-    -   Include `phrase: "<exact substring in narration>"` on each cue so
-        `build_walkthrough.mjs` can compute or verify `at` using
-        punctuation-weighted spoken character offsets
-        (`computeSpokenOffset(narration, phrase)`).
-    -   Never highlight a node that is not mentioned in `narration`, and never
-        add a trailing wrap-up cue (`at: 0.90+`) that jumps focus back to an
-        earlier node while the narrator is still finishing the final sentence.
-4.  **UI vs. TTS Filename Formatting**:
-    -   In `nodes[].label`, `walkthrough[].title`, and `walkthrough[].summary`,
-        always write the **exact filename** (e.g., `__init__.py`,
-        `_workflow.py`, `cli_tools_click.py`).
-    -   In `walkthrough[].narration`, write natural spoken filenames (`init.py`,
-        `workflow.py`, `cli tools click.py`) and skip any *"Welcome to..."*
-        intro.
+        discussed in that step, and set `focusNode` to the one the inspector
+        should show first.
+    -   Only list `activeEdges` between nodes the step discusses.
+3.  **Filenames**: In `nodes[].label`, `walkthrough[].title`, and
+    `walkthrough[].summary`, always write the **exact filename** (e.g.,
+    `__init__.py`, `_workflow.py`, `cli_tools_click.py`).
+4.  **Formatting**: `title`, `summary`, `role` and edge `detail` accept
+    `` `code` `` and `**bold**`; everything else is shown as plain text.
+
+---
+
+Adapted from Google's repo-walkthrough skill in GoogleCloudPlatform/devrel-demos
+(Apache-2.0). Changes: removed the narration, cue and audio fields and rules.

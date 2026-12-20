@@ -12,6 +12,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
+# Modified by Nikhil Chowdary Paleti, 2026: removed the --export-voice
+# narration export.
 
 """Universal repository analyzer for Repo Walkthrough.
 
@@ -1233,22 +1236,6 @@ def build_analysis_report(info: Mapping[str, Any]) -> dict[str, Any]:
   return report
 
 
-def export_voice_markdown(
-    preset: Mapping[str, Any], out_path: pathlib.Path
-) -> None:
-  """Exports walkthrough narration into a spoken-friendly markdown draft."""
-  lines = [f"# {preset['title']} - Codebase Walkthrough\n"]
-  lines.append(f"{preset.get('subtitle', '')}\n")
-  for step_item in preset.get("walkthrough", []):
-    lines.append(f"## Step {step_item['step']}: {step_item['title']}\n")
-    narration = step_item.get("narration") or step_item.get("summary", "")
-    lines.append(f"{narration}\n")
-    if step_item.get("takeaway"):
-      lines.append(f"Key takeaway: {step_item['takeaway']}\n")
-  out_path.write_text("\n".join(lines), encoding="utf-8")
-  print(f"Wrote spoken walkthrough markdown to: {out_path}")
-
-
 def _build_arg_parser() -> argparse.ArgumentParser:
   """Creates the command-line argument parser for `fetch_repo.py`."""
   parser = argparse.ArgumentParser(
@@ -1290,11 +1277,6 @@ def _build_arg_parser() -> argparse.ArgumentParser:
       "--json",
       metavar="JSON_PATH",
       help="Write structured candidate analysis JSON to the specified path",
-  )
-  parser.add_argument(
-      "--export-voice",
-      metavar="MARKDOWN_PATH",
-      help="Export walkthrough narration as spoken-friendly markdown",
   )
   parser.add_argument(
       "--open",
@@ -1388,26 +1370,6 @@ def main(argv: Sequence[str] | None = None) -> None:
     json_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"Saved structured analysis JSON to: {json_path}")
-
-  if args.export_voice:
-    out_md = pathlib.Path(args.export_voice).expanduser()
-    preset = {
-        "title": scope_label,
-        "subtitle": report["description"],
-        "walkthrough": [
-            {
-                "step": idx + 1,
-                "title": candidate["path"],
-                "narration": (
-                    f"Step {idx + 1} covers {candidate['label']}, "
-                    f"containing {candidate['lines']} lines of code."
-                ),
-                "takeaway": candidate["doc"],
-            }
-            for idx, candidate in enumerate(report["candidates"][:8])
-        ],
-    }
-    export_voice_markdown(preset, out_md)
 
   if args.open:
     if web_index is not None:
