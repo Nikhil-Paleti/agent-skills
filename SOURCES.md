@@ -185,7 +185,8 @@ pick-a-test, then one skill per kind) is our design.
   (Apache-2.0, in [GoogleCloudPlatform/devrel-demos](https://github.com/GoogleCloudPlatform/devrel-demos)):
   analyzes a repository or git diff, has the agent curate key files into layers
   and write a step-by-step tour, then builds an interactive architecture map.
-  Our copy keeps its analyzer, data schema and viewer.
+  Our copy keeps its analyzer, data schema and viewer, and drops narration
+  and video.
 
 ## Interpretation
 

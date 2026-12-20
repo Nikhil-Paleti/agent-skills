@@ -1,16 +1,14 @@
 ---
 name: repo-walkthrough
 description: >-
-  Generate an interactive codebase architecture graph website and optional
-  voice-narrated MP4 walkthrough video for any local, public GitHub, or
-  private GitHub repository. Use when the user asks to visualize a codebase,
-  build an interactive repo walkthrough website, or generate a walkthrough
-  video for a repository or git diff.
+  Turn a local repository, a public or private GitHub repository, or a git
+  diff into an interactive architecture website: a layered graph of the key
+  files you can click to read each file's role and code, plus a step-by-step
+  tour. Use when the user asks to visualize a codebase, map a repo's
+  architecture, or walk through a repository or a diff.
 compatibility: >-
-  Website mode requires Python 3, Node.js 20.11+, and a browser, with an
-  optional GEMINI_API_KEY for Gemini TTS audio. Website and video mode
-  additionally requires GEMINI_API_KEY, ffmpeg, and Playwright (Chrome,
-  Chromium, or Edge).
+  Needs Python 3, Node.js 20.11+ and a browser. The gh CLI is needed only for
+  private GitHub repositories. No API keys.
 metadata:
   source: https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough
   author: Google LLC
@@ -18,142 +16,109 @@ metadata:
   version: "1.0.0"
 ---
 
-# Repo Walkthrough Skill
+# Repo Walkthrough
 
-Turn any repository (local directory, public GitHub repo, private GitHub repo,
-or git diff) into an interactive architecture graph website and an optional
-voice-narrated MP4 walkthrough video.
+Turn a repository (local folder, public GitHub repo, private GitHub repo, or a
+git diff) into a standalone website: `index.html` plus a `data.js` you write.
+The site shows the key files as a layered graph. Clicking a file shows its role
+and a code excerpt, clicking an arrow explains the connection, and Prev / Next
+(or the arrow keys, or the timeline) steps through a short guided tour.
 
-In all commands below, `<skill-dir>` refers to the directory containing this
-`SKILL.md` file, such as `<plugin-root>/skills/repo-walkthrough` when installed
-as an Antigravity plugin, or `~/.gemini/config/skills/repo-walkthrough`,
-`~/.claude/skills/repo-walkthrough`, or `.agents/skills/repo-walkthrough` when
-copied as a standalone skill.
-
-## Output Options
-
-Support two modes (ask the user which they want if not specified, or default to
-**Website** first and offer **Website + Video**):
-
-1.  **Option 1: Website (`--mode website`)**
-    -   Generates a standalone interactive architecture viewer (`index.html` +
-        `data.js`) from `<skill-dir>/assets/index.tmpl` where users can explore
-        the layered graph, click any file or connection to inspect its role and
-        code, and play a step-by-step voice-narrated walkthrough.
-    -   Synthesizes Gemini TTS audio (`audio/step-*.wav` via
-        `gemini-3.8-flash-tts`, or `gemini-3.8-flash-lite-tts` when
-        `GEMINI_TTS_MODEL` is set) when `GEMINI_API_KEY` is available, or falls
-        back to browser speech synthesis with `--no-tts`.
-2.  **Option 2: Website + Video (`--mode video`)**
-    -   Builds the interactive website first, synthesizes Gemini TTS narration,
-        and renders an animated MP4 walkthrough video (`<slug>-walkthrough.mp4`)
-        that steps through each layer and highlights files as they are
-        discussed.
+In the commands below, `<skill-dir>` is the folder that holds this `SKILL.md`,
+such as `~/.claude/skills/repo-walkthrough`, `~/.codex/skills/repo-walkthrough`
+or `~/.gemini/config/skills/repo-walkthrough`. The scripts find their own
+template, so they work from a symlinked skill folder.
 
 ## Prerequisites
 
-Run `node <skill-dir>/scripts/build_walkthrough.mjs --check-prereqs` to check
-the environment.
+Run `node <skill-dir>/scripts/build_walkthrough.mjs --check-prereqs`.
 
-| Dependency | Website Only (`--mode website`) | Website + Video (`--mode video`) | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Python 3** | Required | Required | Runs `fetch_repo.py` to analyze local or GitHub repositories. |
-| **Node.js 20.11+** | Required | Required | Runs the build, audio, and video scripts. |
-| **`GEMINI_API_KEY`** | Optional (`--no-tts` uses browser speech) | **Required** | Generates Gemini TTS narration and aligns spoken cues. |
-| **`ffmpeg`** | Not required | **Required** | Encodes the rendered frames and audio into an MP4 video. |
-| **Playwright + Chrome/Edge** | Optional | **Required** | Renders walkthrough frames in headless Chrome, Chromium, or Edge. |
-| **`gh` CLI** | Optional (private repos only) | Optional (private repos only) | Needed only for private GitHub repositories (`--mode gh`). |
+| Dependency | Needed | Purpose |
+| :--- | :--- | :--- |
+| **Python 3** | Yes | Runs `fetch_repo.py` to analyze the repository or diff. |
+| **Node.js 20.11+** | Yes | Runs `build_walkthrough.mjs` to validate and build the site. |
+| **`gh` CLI** | Private GitHub repos only | Fetches private repositories (`--mode gh`). |
 
-## Step-by-Step Workflow
+## Step 1: Analyze the repository or diff
 
-### Step 1: Analyze the Target Repository (or Git Diff Range)
-
-Run [fetch_repo.py](./scripts/fetch_repo.py) against a local path, `owner/repo`,
-or GitHub URL (including `/tree/<branch>/<subpath>`), or pass
-`--diff <rev-range>` to analyze a git diff across commits. On Windows, use
-`py -3` (or `python`) if `python3` is unavailable, and write output to
-`$env:TEMP\repo-analysis.json` in PowerShell (or `%TEMP%\repo-analysis.json` in
-`cmd.exe`) instead of `/tmp/`:
+Run `<skill-dir>/scripts/fetch_repo.py` against a local path, `owner/repo`, or
+a GitHub URL (including `/tree/<branch>/<subpath>` for a monorepo folder), or
+pass `--diff <rev-range>` on a local repository to analyze the changes in a
+range. On Windows, use `py -3` (or `python`) and write the JSON to
+`$env:TEMP` instead of `/tmp/`.
 
 ```bash
-# Full repository or monorepo subdirectory (on Windows PowerShell, use py -3 and $env:TEMP)
+# Whole repository or a monorepo subfolder
 python3 <skill-dir>/scripts/fetch_repo.py \
   <owner/repo-or-local-path> \
   --json /tmp/repo-analysis.json
 
-# Git diff walkthrough (e.g. changes between two commits or branches)
+# A git diff (changes between two commits or branches)
 python3 <skill-dir>/scripts/fetch_repo.py \
   <local-repo-path> \
   --diff <base-rev>..<head-rev> \
   --json /tmp/diff-analysis.json
 ```
 
-Read `/tmp/repo-analysis.json` (or `$env:TEMP\repo-analysis.json` on Windows,
-and inspect any additional key files if needed) to understand the codebase's
-entry points, execution engine, core domain modules, data/event flows, and
-tools/storage adapters.
+Read the JSON, and open any other key files you need, to understand the entry
+points, the execution engine, the core domain modules, the data or event flows,
+and the tools and storage adapters. For a diff, the JSON also holds the diff
+stats, the commits and a diff excerpt for each changed file.
 
-### Step 2: Author `data.js` (5 Layers Default, 12-18 Nodes, 6-8 Walkthrough Steps)
+## Step 2: Write `data.js`
 
-Follow the schema and coordinate grid in
-[data-schema.md](./references/data-schema.md):
+Follow the schema and coordinate grid in `<skill-dir>/references/data-schema.md`.
+Write `data.js` into the output folder, such as `/tmp/walkthrough-out/data.js`.
 
-1.  **Curate 10-18 High-Signal Files Across 5 Horizontal Layers by Default
-    (Flexible: 3-6 Layers)**:
-    -   **5 layers is the recommended default** for most projects, with **3-4
-        layers** for smaller utilities/CLIs or **6 layers** for deeper systems
-        (space rows evenly by `~124px` starting at `y = 26`):
-        -   Row 0 (`entry`, `y = 26`): Entry points, CLI, HTTP server, package
-            exports
-        -   Row 1 (`engine`, `y = 150`): Orchestrators, runners, workflow
-            engines
-        -   Row 2 (`agents`, `y = 274`): Core domain abstractions, agents,
-            controllers
-        -   Row 3 (`flows`, `y = 398`): Pipelines, request/response flows, event
-            handling
-        -   Row 4 (`capabilities`, `y = 522`): Tools, model adapters,
-            persistence, evaluation
-        -   *(Optional Row 5, `y = 646`: Infrastructure or external storage when
-            6 layers are needed)*
-2.  **Enforce Zero-Overlap Geometry**:
-    -   Keep `x: 14..190` clear for left section headers, place all node boxes
-        at `x >= 200` (at most 4 nodes per row), and wire edges between adjacent
-        layers so arrows do not cross.
-3.  **Write 6-8 Narrative Steps Focused on Transformations & Downstream Flow**:
-    -   **Explain transformations, not syntax**: Explain what input each file
-        takes, what transformation or logic it performs, and how its output is
-        used downstream. Avoid reciting raw code syntax, internal table names,
-        or model endpoint strings in `narration`.
-    -   Show exact original filenames (`__init__.py`, `_workflow.py`,
-        `cli_tools_click.py`) in `label`, `title`, and `summary`. In
-        `narration`, use natural spoken filenames (`init.py`, `workflow.py`,
-        `cli tools click.py`) and skip any *"Welcome to..."* intro.
-    -   **Synchronize `cues` with spoken narration**:
-        -   List `cues` in the exact chronological order files are discussed in
-            `narration`, and only include nodes that are discussed in that step.
-        -   Anchor each cue's `phrase` directly to the exact spoken target
-            filename (e.g. `"03 vision extraction.sql"`, `"in route.ts"`) so the
-            highlight switches right when the file is mentioned.
+1.  **Pick 10 to 18 high-signal files across 5 layers by default.** Use 3 or 4
+    layers for small utilities and CLIs, 6 for deep systems. Space rows
+    `124px` apart starting at `y = 26`:
+    -   Row 0 (`entry`, `y = 26`): entry points, CLI, HTTP server, package
+        exports
+    -   Row 1 (`engine`, `y = 150`): orchestrators, runners, workflow engines
+    -   Row 2 (`agents`, `y = 274`): core domain abstractions, controllers
+    -   Row 3 (`flows`, `y = 398`): pipelines, request and response flows,
+        events
+    -   Row 4 (`capabilities`, `y = 522`): tools, model adapters,
+        persistence, evaluation
+    -   Optional row 5 (`y = 646`): infrastructure or external storage
+2.  **Keep the geometry clean.** `x: 14..190` is reserved for the layer labels,
+    so place every node at `x >= 200`, at most 4 nodes per row, and draw edges
+    between adjacent layers where you can so arrows don't cross.
+3.  **Write 6 to 8 steps about transformations and downstream flow.** For each
+    file a step covers, say what input it takes, what it does to it, and where
+    the output goes next. Don't recite syntax, internal table names or model
+    endpoint strings in `summary`; put exact code in each node's `snippet`.
+    Use exact filenames (`__init__.py`, `cli_tools_click.py`) in `label`,
+    `title` and `summary`. Step 1 is the overview; in later steps keep
+    `activeNodes` to the 2 to 5 connected files that step discusses.
+4.  **For a diff,** set `diffRange`, give each changed node a `diff` object
+    (`status`, `added`, `deleted`), use a unified diff hunk as its `snippet`,
+    and make the tour explain what changed and why it matters downstream.
 
-### Step 3: Validate & Build (Website or Website + Video)
-
-Use [build_walkthrough.mjs](./scripts/build_walkthrough.mjs) to validate
-`data.js` and build `index.html` into `<out-dir>` (e.g. `/tmp/walkthrough-out`
-or `$env:TEMP\walkthrough-out` on Windows PowerShell). Always open the generated
-`index.html` end product rather than raw `.tmpl` templates:
+## Step 3: Validate and build
 
 ```bash
-# Option 1: Website only
 node <skill-dir>/scripts/build_walkthrough.mjs \
   --data <out-dir>/data.js \
   --out-dir <out-dir> \
-  --mode website \
-  --open
-
-# Option 2: Website + MP4 Video
-node <skill-dir>/scripts/build_walkthrough.mjs \
-  --data <out-dir>/data.js \
-  --out-dir <out-dir> \
-  --mode video \
   --open
 ```
+
+The script checks `data.js` (unknown layers, nodes or edges, overlapping
+boxes, missing titles or summaries) and fails with a list of problems to fix.
+On success it writes `<out-dir>/index.html` next to `data.js`. Open that
+`index.html`, never the `.tmpl` template. `--open` opens it in the default
+browser where it can; otherwise give the user the path.
+
+The site is static: `index.html` and `data.js` can be copied anywhere and
+opened from disk or served as plain files. It loads fonts from Google Fonts
+and works without them.
+
+---
+
+Adapted from Google's repo-walkthrough skill in
+[GoogleCloudPlatform/devrel-demos](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough)
+(Apache-2.0). Changes: website only. Narration (Gemini TTS, browser speech,
+cues) and the MP4 video mode were removed, along with their flags and
+prerequisites, and this file was rewritten to match.

@@ -51,4 +51,9 @@ Copyright 2026 Google LLC. Licensed under the Apache License, Version 2.0. The
 full license text is in
 [skills/google/repo-walkthrough/LICENSE](skills/google/repo-walkthrough/LICENSE).
 Each copied file keeps its original copyright and license header. Files we
-changed say so under that header.
+changed say so under that header (SKILL.md and references/data-schema.md say so
+at the end). Our changes: website only. We removed the narration (Gemini TTS,
+browser speech, cues) and MP4 video code, flags and prerequisites, deleted
+scripts/generate_live_audio.mjs, scripts/render_video.mjs and
+scripts/render_video.sh, rewrote SKILL.md to match, and added SKILL.md
+metadata and agents/openai.yaml.

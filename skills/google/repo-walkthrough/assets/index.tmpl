@@ -12,6 +12,10 @@
   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
   See the License for the specific language governing permissions and
   limitations under the License.
+
+  Modified by Nikhil Chowdary Paleti, 2026: website only. Removed narration
+  playback (audio files, browser speech, cues, speed and skip controls) and the
+  video frame renderer. Prev and next step through the walkthrough.
 -->
 
 <!DOCTYPE html>
@@ -216,27 +220,12 @@
   .node-group.dimmed { opacity: 0.34; }
   .edge-group.dimmed { opacity: 0.16; }
 
-  /* Right Inspector Panel (hidden in video mode so graph fills full width) */
+  /* Right Inspector Panel */
   aside {
     width: 380px; max-width: 40vw; flex-shrink: 0;
     background: var(--surface); border-left: 1px solid var(--line);
     padding: 20px; overflow-y: auto;
     display: flex; flex-direction: column; gap: 14px;
-  }
-  body.video-mode aside,
-  body.video-mode .cam-controls,
-  body.video-mode #header-github-link {
-    display: none !important;
-  }
-  body.video-mode .node-group,
-  body.video-mode .node-rect,
-  body.video-mode .edge-group,
-  body.video-mode .edge-path,
-  body.video-mode .tl-mark {
-    transition: none !important;
-  }
-  body.video-mode .walk-desc {
-    max-width: 1020px;
   }
   .insp-title {
     font: 600 13px/1.4 var(--mono); color: var(--ink);
@@ -343,26 +332,7 @@
     background: #2a3344;
   }
   .walk-controls button.tbtn svg { display: block; }
-  .walk-controls button.tbtn .secs {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -40%);
-    font-size: 8.5px; font-weight: 700; letter-spacing: 0.01em; pointer-events: none;
-  }
-  #playBtn { color: var(--g-blue-light); }
-  .speed-pills {
-    display: flex; gap: 6px; align-items: center; justify-content: center;
-  }
-  .walk-controls button.spd {
-    font: 500 13px var(--sans); color: var(--ink); background: var(--panel);
-    border: 1px solid var(--line); border-radius: 999px;
-    padding: 5px 10px; text-align: center; min-width: 38px;
-    justify-content: center; cursor: pointer; white-space: nowrap;
-  }
-  .walk-controls button.spd:hover {
-    background: var(--panel-hover); border-color: var(--line-bright);
-  }
-  .walk-controls button.spd.on {
-    border-color: var(--g-blue-light); color: var(--g-blue-light);
-  }
+  .walk-controls button.tbtn:disabled { cursor: default; }
 
   /* Scrubbable Timeline Track */
   #timeline {
@@ -400,68 +370,61 @@
     white-space: nowrap; display: none; z-index: 30; pointer-events: none;
   }
 
-  /* Responsive tablet and mobile layout (preserved off in ?video=1) */
+  /* Responsive tablet and mobile layout */
   @media (max-width: 900px) {
-    html:has(body:not(.video-mode)),
-    body:not(.video-mode) {
+    html, body {
       height: auto; min-height: 100vh; width: 100%;
       overflow-x: hidden; overflow-y: auto;
     }
-    body:not(.video-mode) header {
+    header {
       flex-wrap: wrap; padding: 8px 12px; gap: 6px 10px;
     }
-    body:not(.video-mode) header h1 {
+    header h1 {
       font-size: 13.5px; min-width: 0; overflow-wrap: anywhere;
     }
-    body:not(.video-mode) header .sub {
+    header .sub {
       order: 3; flex-basis: 100%; font-size: 11.5px; line-height: 1.35;
     }
-    body:not(.video-mode) main {
+    main {
       flex-direction: column; flex: none;
     }
-    body:not(.video-mode) #graph-wrap {
+    #graph-wrap {
       flex: none; width: 100%; height: clamp(260px, 48vh, 460px);
     }
-    body:not(.video-mode) aside {
+    aside {
       width: 100%; max-width: 100%; max-height: 280px;
       border-left: 0; border-top: 1px solid var(--line);
       padding: 14px 16px;
     }
-    body:not(.video-mode) #bottom-dock {
+    #bottom-dock {
       padding: 14px 16px; gap: 12px;
     }
-    body:not(.video-mode) .walk-bar {
+    .walk-bar {
       flex-direction: column; align-items: stretch; gap: 12px;
     }
-    body:not(.video-mode) .walk-head {
+    .walk-head {
       flex-wrap: wrap; gap: 8px;
     }
-    body:not(.video-mode) .walk-title {
+    .walk-title {
       font-size: 15px; overflow-wrap: anywhere;
     }
-    body:not(.video-mode) .walk-desc {
+    .walk-desc {
       font-size: 13.5px; max-width: 100%; overflow-wrap: anywhere;
     }
-    body:not(.video-mode) .walk-controls {
+    .walk-controls {
       width: 100%;
     }
   }
 
   @media (max-width: 640px) {
-    body:not(.video-mode) #graph-wrap {
+    #graph-wrap {
       height: clamp(240px, 44vh, 360px);
     }
-    body:not(.video-mode):not(.mobile-inspector-open) aside {
+    body:not(.mobile-inspector-open) aside {
       display: none;
     }
-    body:not(.video-mode) .transport {
+    .transport {
       gap: 12px;
-    }
-    body:not(.video-mode) .speed-pills {
-      flex-wrap: wrap; gap: 5px;
-    }
-    body:not(.video-mode) .walk-controls button.spd {
-      padding: 4px 8px; min-width: 34px; font-size: 12px;
     }
   }
 </style>
@@ -500,42 +463,16 @@
     </div>
     <div class="walk-controls">
       <div class="transport">
-        <button class="tbtn" id="prevBtn" aria-label="Restart section or previous section" title="Restart section or go to previous section (←)">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <button class="tbtn" id="prevBtn" aria-label="Previous step" title="Previous step (←)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
             <path d="M7 5.5h2.1v13H7zM19 5.5v13l-9-6.5z"/>
           </svg>
         </button>
-        <button class="tbtn" id="back5Btn" aria-label="Back 5 seconds" title="Back 5 seconds">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11.5 5V2.5L7.5 5.5l4 3V6a6.5 6.5 0 1 1-6.5 6.5"/>
-          </svg>
-          <span class="secs">5</span>
-        </button>
-        <button class="tbtn" id="playBtn" aria-label="Play or pause" title="Play / Pause (Space)">
-          <svg id="ppicon" width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5.5v13l11-6.5z"/>
-          </svg>
-        </button>
-        <button class="tbtn" id="fwd5Btn" aria-label="Forward 5 seconds" title="Forward 5 seconds">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12.5 5V2.5l4 3-4 3V6a6.5 6.5 0 1 0 6.5 6.5"/>
-          </svg>
-          <span class="secs">5</span>
-        </button>
-        <button class="tbtn" id="nextBtn" aria-label="Next section" title="Next section (→)">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <button class="tbtn" id="nextBtn" aria-label="Next step" title="Next step (→)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
             <path d="M14.9 5.5H17v13h-2.1zM5 5.5v13l9-6.5z"/>
           </svg>
         </button>
-      </div>
-      <div class="speed-pills" title="Playback speed">
-        <button class="spd" data-s="0.8">0.8×</button>
-        <button class="spd" data-s="0.9">0.9×</button>
-        <button class="spd on" data-s="1">1×</button>
-        <button class="spd" data-s="1.1">1.1×</button>
-        <button class="spd" data-s="1.2">1.2×</button>
       </div>
     </div>
   </div>
@@ -546,18 +483,12 @@
   </div>
 </div>
 
-<script src="data-adk.js"></script>
 <script src="data.js"></script>
 <script>
 (async () => {
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
   const NS = "http://www.w3.org/2000/svg";
-  const params = new URLSearchParams(location.search);
-
-  if (params.has("video")) {
-    document.body.classList.add("video-mode");
-  }
 
   const DATA = window.WALKTHROUGH_DATA || window.ADK_DATA;
   const repoTitle = DATA.title || DATA.repo || "Repository";
@@ -599,12 +530,10 @@
   const tlTip = $("#tl-tip");
 
   let stepIdx = 0;
-  let activeCueNodes = null; // null means highlight all st.activeNodes; array means highlight only those cue nodes
-  let activeCueFocusId = null;
+  let activeCueNodes = null; // nodes highlighted for the current step
+  let activeCueFocusId = null; // node shown in the inspector for the current step
   let selectedNodeId = null;
   let selectedEdgeId = null;
-  let autoTimer = null;
-  let speaking = false;
 
   const minNodeY = Math.min(...DATA.nodes.map(n => n.y));
   const maxNodeY = Math.max(...DATA.nodes.map(n => n.y + n.h));
@@ -615,7 +544,6 @@
   let curVB = { ...FULL_VB };
   let animRaf = null;
   let tlAnimRaf = null;
-  let progressRaf = null;
   let curTlPct = 0;
   let wasDragged = false;
 
@@ -650,86 +578,6 @@
     animRaf = requestAnimationFrame(tick);
   }
 
-  const layerBands = DATA.layers.map(l => {
-    const lNodes = DATA.nodes.filter(n => n.layer === l.id);
-    if (!lNodes.length) return null;
-    return {
-      id: l.id,
-      top: Math.min(...lNodes.map(n => n.y)) - 14,
-      bottom: Math.max(...lNodes.map(n => n.y + n.h)) + 14
-    };
-  }).filter(Boolean).sort((a, b) => a.top - b.top);
-
-  // In interactive website mode, keep the full overview (all layers + left headers) next to the inspector.
-  // In video mode (?video=1), Step 1 shows the full overview and Steps 2..N zoom into a 3-layer window
-  // anchored on inter-layer gaps and spanning x=188..1020 so zero nodes are ever clipped across 3-6 layers.
-  function computeStepCamera(nodeIds, focusId, sIdx = stepIdx) {
-    if (!document.body.classList.contains("video-mode") || sIdx === 0) {
-      return { ...FULL_VB };
-    }
-
-    const ids = Array.from(new Set([...(nodeIds || []), ...(focusId ? [focusId] : [])]));
-    const nodes = ids.map(id => nodeById[id]).filter(Boolean);
-    if (!nodes.length) return { ...FULL_VB };
-
-    const rawMinY = Math.min(...nodes.map(n => n.y));
-    const rawMaxY = Math.max(...nodes.map(n => n.y + n.h));
-
-    let firstBand = layerBands.findIndex(b => b.bottom >= rawMinY);
-    let lastBand = layerBands.length - 1;
-    for (let i = layerBands.length - 1; i >= 0; i--) {
-      if (layerBands[i].top <= rawMaxY) {
-        lastBand = i;
-        break;
-      }
-    }
-    if (firstBand < 0) firstBand = 0;
-
-    // If active nodes span > 3 layers or the graph has <= 3 layers, show full overview
-    if (lastBand - firstBand + 1 > 3 || layerBands.length <= 3) {
-      return { ...FULL_VB };
-    }
-
-    const svgR = svg.getBoundingClientRect();
-    const svgAspect = (svgR.width > 0 && svgR.height > 0) ? (svgR.width / svgR.height) : (FULL_VB.w / FULL_VB.h);
-
-    // Horizontal window x=188..1020 (w=832) frames all node columns (x=200..1005) while sitting in the x=182..200 gutter
-    const w = 832;
-    const h = Math.max(365, w / svgAspect);
-    const targetX = 188;
-
-    const midBand = (firstBand + lastBand) / 2;
-    const midGraph = (layerBands.length - 1) / 2;
-
-    if (midBand <= midGraph && lastBand <= 2) {
-      // Top 3 layers: anchor bottom edge in the exact center of the gap below layer 2
-      const endBand = 2;
-      const nextBand = layerBands[endBand + 1];
-      const bottomEdge = nextBand
-        ? (layerBands[endBand].bottom + nextBand.top) / 2
-        : layerBands[endBand].bottom + 24;
-      return { x: targetX, y: bottomEdge - h, w, h };
-    } else if (firstBand >= layerBands.length - 3) {
-      // Bottom 3 layers: anchor top edge in the exact center of the gap above layer (N-3)
-      const startBand = layerBands.length - 3;
-      const prevBand = layerBands[startBand - 1];
-      const topEdge = prevBand
-        ? (prevBand.bottom + layerBands[startBand].top) / 2
-        : layerBands[startBand].top - 24;
-      return { x: targetX, y: topEdge, w, h };
-    } else {
-      // Middle 3-layer window (e.g. bands 1..3 or 2..4 in a 5- or 6-layer graph):
-      // center symmetrically between the gap above startBand and the gap below endBand
-      const minStart = Math.max(0, lastBand - 2);
-      const maxStart = Math.min(firstBand, layerBands.length - 3);
-      const startBand = Math.max(minStart, Math.min(maxStart, Math.round(midBand - 1)));
-      const endBand = startBand + 2;
-      const topEdge = (layerBands[startBand - 1].bottom + layerBands[startBand].top) / 2;
-      const bottomEdge = (layerBands[endBand].bottom + layerBands[endBand + 1].top) / 2;
-      return { x: targetX, y: (topEdge + bottomEdge - h) / 2, w, h };
-    }
-  }
-
   function stepAnchorPct(idx) {
     const total = DATA.walkthrough.length;
     return total > 1 ? (100 * idx / (total - 1)) : 100;
@@ -758,57 +606,6 @@
       else tlAnimRaf = null;
     }
     tlAnimRaf = requestAnimationFrame(tick);
-  }
-
-  function spokenWeight(text = "") {
-    let w = 0;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      const next = text[i + 1] || "";
-      if ((ch === "." || ch === "!" || ch === "?" || ch === ";" || ch === ":") && /\s/.test(next)) w += 12;
-      else if ((ch === "," || ch === "-") && /\s/.test(next)) w += 6;
-      else if (/\s/.test(ch)) w += 0.3;
-      else w += 1.0;
-    }
-    return w;
-  }
-
-  function computeSpokenOffset(narration = "", phrase = "", fromIdx = 0) {
-    if (!narration || !phrase) return 0;
-    const idx = narration.toLowerCase().indexOf(phrase.toLowerCase(), fromIdx);
-    if (idx <= 0) return 0;
-    return Number((spokenWeight(narration.slice(0, idx)) / Math.max(1, spokenWeight(narration))).toFixed(2));
-  }
-
-  function resolveCue(st, progress01) {
-    if (!st.cues || !st.cues.length) {
-      return { nodes: st.activeNodes || [st.focusNode], focus: st.focusNode };
-    }
-    let chosen = st.cues[0];
-    const narrationLower = String(st.narration || "").toLowerCase();
-    let phraseCursor = 0;
-    let prevCueAt = null;
-    for (const c of st.cues) {
-      // Moving cursor so a repeated phrase maps to its next occurrence
-      let phraseIdx = -1;
-      if (c.phrase) {
-        phraseIdx = narrationLower.indexOf(String(c.phrase).toLowerCase(), phraseCursor);
-        if (phraseIdx >= 0) phraseCursor = phraseIdx + String(c.phrase).length;
-      }
-      let cueAt =
-        typeof c.at === "number"
-          ? c.at
-          : phraseIdx > 0
-            ? computeSpokenOffset(st.narration, c.phrase, phraseIdx)
-            : 0;
-      // Keep cue times non-decreasing (0.02 gap) so an out-of-order cue never hides an earlier one
-      if (prevCueAt !== null && cueAt < prevCueAt + 0.02) cueAt = Math.min(0.99, prevCueAt + 0.02);
-      prevCueAt = cueAt;
-      if (progress01 >= cueAt) chosen = c;
-    }
-    const nodes = chosen.nodes || (chosen.node ? [chosen.node] : st.activeNodes);
-    const focus = chosen.focus || chosen.node || nodes[0] || st.focusNode;
-    return { nodes, focus };
   }
 
   function escHtml(str = "") {
@@ -1015,7 +812,7 @@
 
     const st = DATA.walkthrough[stepIdx];
     const stepNodes = new Set(st.activeNodes || []);
-    // Single unambiguous highlight: either the active spoken cue node(s), or all step nodes when browsing statically
+    // Highlight the step's nodes
     const highlightedSet = new Set(
       activeCueNodes && activeCueNodes.length ? activeCueNodes : (st.activeNodes || [st.focusNode])
     );
@@ -1105,7 +902,6 @@
   }
 
   function selectNode(id) {
-    pausePlayback();
     selectedEdgeId = null;
     selectedNodeId = id;
     document.body.classList.add("mobile-inspector-open");
@@ -1114,7 +910,6 @@
   }
 
   function selectEdge(id) {
-    pausePlayback();
     selectedNodeId = null;
     selectedEdgeId = id;
     document.body.classList.add("mobile-inspector-open");
@@ -1122,49 +917,32 @@
     renderEdgeInspector(edgeById[id]);
   }
 
-  function applyStep(idx, { animate = true, seek = null } = {}) {
+  function applyStep(idx, { animate = true } = {}) {
     const total = DATA.walkthrough.length;
     stepIdx = Math.max(0, Math.min(total - 1, idx));
     selectedNodeId = null;
     selectedEdgeId = null;
     document.body.classList.remove("mobile-inspector-open");
 
-    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
-    stopProgressLoop();
-    liveAudio.pause();
-    liveAudio.currentTime = 0;
-    loadedStepIdx = -1;
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-
     const st = DATA.walkthrough[stepIdx];
-    if (isPlaying || seek) {
-      const cue = resolveCue(st, 0);
-      activeCueNodes = cue.nodes;
-      activeCueFocusId = cue.focus;
-    } else {
-      activeCueNodes = st.activeNodes || [st.focusNode];
-      activeCueFocusId = st.focusNode;
-    }
+    activeCueNodes = st.activeNodes || [st.focusNode];
+    activeCueFocusId = st.focusNode;
 
     $("#stepNum").textContent = `STEP ${stepIdx + 1} / ${total}`;
     $("#stepTitle").innerHTML = fmt(st.title);
     $("#stepDesc").innerHTML = fmt(st.summary);
+    $("#prevBtn").disabled = stepIdx === 0;
     $("#nextBtn").disabled = stepIdx === total - 1;
 
     const targetPct = stepAnchorPct(stepIdx);
-    if (animate && !seek) animateTimelineTo(targetPct, 680);
+    if (animate) animateTimelineTo(targetPct, 680);
     else setTimelinePct(targetPct);
 
     updateHighlights();
     renderNodeInspector(nodeById[activeCueFocusId]);
 
-    const cam = computeStepCamera(st.activeNodes, st.focusNode, stepIdx);
-    if (animate) animateViewBox(cam, 700);
-    else setVB(cam);
-
-    if (isPlaying || seek) {
-      loadAndSeekStep(st, seek, !isPlaying);
-    }
+    if (animate) animateViewBox(FULL_VB, 700);
+    else setVB(FULL_VB);
   }
 
   // Manual Drag-to-Pan & Cursor-Anchored Wheel Zoom
@@ -1278,285 +1056,19 @@
   });
   timeline.addEventListener("mouseleave", () => { tlTip.style.display = "none"; });
 
-  // Unified Gemini TTS Audio Player, Speed Control, Live Cue Spotlighting & Smooth Timeline Progress
-  const PLAY_D = "M8 5.5v13l11-6.5z";
-  const PAUSE_D = "M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z";
-  const liveAudio = new Audio();
-  let isPlaying = false;
-  let playbackSpeed = 1.0;
-  let loadedStepIdx = -1;
-
-  function syncAudioStateAtTime() {
-    const st = DATA.walkthrough[stepIdx];
-    if (liveAudio.duration && !Number.isNaN(liveAudio.duration) && liveAudio.duration > 0) {
-      const p = Math.max(0, Math.min(1, liveAudio.currentTime / liveAudio.duration));
-      const startP = stepAnchorPct(stepIdx);
-      const endP = stepIdx < DATA.walkthrough.length - 1 ? stepAnchorPct(stepIdx + 1) : 100;
-      if (tlAnimRaf) { cancelAnimationFrame(tlAnimRaf); tlAnimRaf = null; }
-      setTimelinePct(startP + (endP - startP) * p);
-
-      const cue = resolveCue(st, p);
-      const prevKey = (activeCueNodes || []).join(",");
-      const nextKey = (cue.nodes || []).join(",");
-      if ((nextKey !== prevKey || cue.focus !== activeCueFocusId) && !selectedNodeId && !selectedEdgeId) {
-        activeCueNodes = cue.nodes;
-        activeCueFocusId = cue.focus;
-        updateHighlights();
-        renderNodeInspector(nodeById[activeCueFocusId]);
-      }
-    }
-  }
-
-  function syncAudioProgressLoop() {
-    if (!isPlaying) {
-      progressRaf = null;
-      return;
-    }
-    syncAudioStateAtTime();
-    progressRaf = requestAnimationFrame(syncAudioProgressLoop);
-  }
-
-  function startProgressLoop() {
-    if (progressRaf) cancelAnimationFrame(progressRaf);
-    progressRaf = requestAnimationFrame(syncAudioProgressLoop);
-  }
-
-  function stopProgressLoop() {
-    if (progressRaf) { cancelAnimationFrame(progressRaf); progressRaf = null; }
-  }
-
-  function updatePlayBtnUI() {
-    const pathEl = $("#ppicon path");
-    if (pathEl) pathEl.setAttribute("d", isPlaying ? PAUSE_D : PLAY_D);
-  }
-
-  function onStepAudioFinished() {
-    stopProgressLoop();
-    loadedStepIdx = -1;
-    const st = DATA.walkthrough[stepIdx];
-    activeCueNodes = st.activeNodes || [st.focusNode];
-    activeCueFocusId = st.focusNode;
-    updateHighlights();
-
-    if (isPlaying) {
-      if (stepIdx < DATA.walkthrough.length - 1) {
-        autoTimer = setTimeout(() => {
-          if (isPlaying) applyStep(stepIdx + 1, { animate: true });
-        }, Math.round(420 / playbackSpeed));
-      } else {
-        pausePlayback();
-      }
-    }
-  }
-
-  liveAudio.addEventListener("ended", onStepAudioFinished);
-
-  // seek: { time } seconds from start, or { fromEnd } seconds before end
-  function loadAndSeekStep(st, seek = null, keepPaused = false) {
-    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
-    liveAudio.pause();
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-
-    isPlaying = !keepPaused;
-    loadedStepIdx = stepIdx;
-    updatePlayBtnUI();
-
-    const cue = resolveCue(st, 0);
-    activeCueNodes = cue.nodes;
-    activeCueFocusId = cue.focus;
-    updateHighlights();
-    renderNodeInspector(nodeById[activeCueFocusId]);
-
-    if (st.audio) {
-      liveAudio.src = st.audio;
-      liveAudio.defaultPlaybackRate = playbackSpeed;
-      liveAudio.playbackRate = playbackSpeed;
-      if (seek) {
-        const onMeta = () => {
-          liveAudio.removeEventListener("loadedmetadata", onMeta);
-          liveAudio.removeEventListener("error", onErr);
-          const d = isFinite(liveAudio.duration) ? liveAudio.duration : 0;
-          liveAudio.currentTime = seek.fromEnd != null
-            ? Math.max(0, d - seek.fromEnd)
-            : Math.min(d, seek.time || 0);
-          syncAudioStateAtTime();
-          if (!keepPaused) {
-            liveAudio.play().then(() => {
-              liveAudio.playbackRate = playbackSpeed;
-              startProgressLoop();
-            }).catch(() => speakFallback(st.narration));
-          }
-        };
-        const onErr = () => {
-          liveAudio.removeEventListener("loadedmetadata", onMeta);
-          liveAudio.removeEventListener("error", onErr);
-          if (!keepPaused) speakFallback(st.narration);
-        };
-        liveAudio.addEventListener("loadedmetadata", onMeta);
-        liveAudio.addEventListener("error", onErr);
-        if (keepPaused) liveAudio.load();
-      } else {
-        liveAudio.currentTime = 0;
-        if (!keepPaused) {
-          liveAudio.play().then(() => {
-            liveAudio.playbackRate = playbackSpeed;
-            startProgressLoop();
-          }).catch(() => speakFallback(st.narration));
-        }
-      }
-    } else if (!keepPaused) {
-      speakFallback(st.narration);
-    }
-  }
-
-  function speakFallback(text) {
-    if (!("speechSynthesis" in window)) {
-      if (isPlaying) {
-        autoTimer = setTimeout(onStepAudioFinished, Math.round(5000 / playbackSpeed));
-      }
-      return;
-    }
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.rate = playbackSpeed;
-    utter.onend = onStepAudioFinished;
-    window.speechSynthesis.speak(utter);
-  }
-
-  function pausePlayback() {
-    isPlaying = false;
-    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
-    stopProgressLoop();
-    liveAudio.pause();
-    if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
-      window.speechSynthesis.pause();
-    }
-    updatePlayBtnUI();
-  }
-
-  function resumeOrStartPlayback() {
-    selectedNodeId = null;
-    selectedEdgeId = null;
-    const st = DATA.walkthrough[stepIdx];
-
-    // Resume from the exact paused position if we are still on the same step
-    if (loadedStepIdx === stepIdx && st.audio && liveAudio.src && !liveAudio.ended && liveAudio.currentTime > 0) {
-      isPlaying = true;
-      updatePlayBtnUI();
-      liveAudio.defaultPlaybackRate = playbackSpeed;
-      liveAudio.playbackRate = playbackSpeed;
-      syncAudioStateAtTime();
-      liveAudio.play().then(() => {
-        liveAudio.playbackRate = playbackSpeed;
-        startProgressLoop();
-      }).catch(() => {
-        loadAndSeekStep(st, null, false);
-      });
-      return;
-    }
-
-    if (loadedStepIdx === stepIdx && !st.audio && "speechSynthesis" in window && window.speechSynthesis.paused) {
-      isPlaying = true;
-      updatePlayBtnUI();
-      updateHighlights();
-      window.speechSynthesis.resume();
-      return;
-    }
-
-    loadAndSeekStep(st, null, false);
-  }
-
-  function togglePlay() {
-    if (isPlaying) {
-      pausePlayback();
-    } else {
-      resumeOrStartPlayback();
-    }
-  }
-
-  // Speed Control Pills (0.8x .. 1.2x)
-  $$(".spd").forEach(btn => {
-    btn.onclick = () => {
-      $$(".spd").forEach(b => b.classList.remove("on"));
-      btn.classList.add("on");
-      playbackSpeed = parseFloat(btn.dataset.s) || 1.0;
-      liveAudio.defaultPlaybackRate = playbackSpeed;
-      liveAudio.playbackRate = playbackSpeed;
-    };
-  });
-
-  // Skip Back 5s & Forward 5s across section boundaries
-  $("#back5Btn").onclick = () => {
-    selectedNodeId = null;
-    selectedEdgeId = null;
-    if (loadedStepIdx !== stepIdx || !liveAudio.src) {
-      if (stepIdx > 0) applyStep(stepIdx - 1, { animate: true, seek: { fromEnd: 5 } });
-      return;
-    }
-    const t = liveAudio.currentTime - 5;
-    if (t >= 0) {
-      liveAudio.currentTime = t;
-      syncAudioStateAtTime();
-      return;
-    }
-    if (stepIdx > 0) {
-      applyStep(stepIdx - 1, { animate: true, seek: { fromEnd: -t } });
-    } else {
-      liveAudio.currentTime = 0;
-      syncAudioStateAtTime();
-    }
-  };
-
-  $("#fwd5Btn").onclick = () => {
-    selectedNodeId = null;
-    selectedEdgeId = null;
-    const st = DATA.walkthrough[stepIdx];
-    if (loadedStepIdx !== stepIdx || !liveAudio.src) {
-      loadAndSeekStep(st, { time: 5 }, !isPlaying);
-      return;
-    }
-    const t = liveAudio.currentTime + 5;
-    const d = liveAudio.duration;
-    if (!isFinite(d) || t <= d) {
-      liveAudio.currentTime = t;
-      syncAudioStateAtTime();
-      return;
-    }
-    if (stepIdx < DATA.walkthrough.length - 1) {
-      applyStep(stepIdx + 1, { animate: true, seek: { time: t - d } });
-    } else {
-      liveAudio.currentTime = d;
-      syncAudioStateAtTime();
-    }
-  };
-
-  // Track skip: restart current section if > 0.5s in, else go back one section
   $("#prevBtn").onclick = () => {
-    if (loadedStepIdx === stepIdx && liveAudio.src && liveAudio.currentTime > 0.5) {
-      liveAudio.currentTime = 0;
-      syncAudioStateAtTime();
-      return;
-    }
-    if (stepIdx > 0) {
-      applyStep(stepIdx - 1, { animate: true });
-    } else if (loadedStepIdx === stepIdx && liveAudio.src) {
-      liveAudio.currentTime = 0;
-      syncAudioStateAtTime();
-    }
+    if (stepIdx > 0) applyStep(stepIdx - 1, { animate: true });
   };
 
   $("#nextBtn").onclick = () => {
     if (stepIdx < DATA.walkthrough.length - 1) applyStep(stepIdx + 1, { animate: true });
   };
-  $("#playBtn").onclick = togglePlay;
 
   document.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") {
       if (stepIdx < DATA.walkthrough.length - 1) applyStep(stepIdx + 1, { animate: true });
     } else if (e.key === "ArrowLeft") {
       if (stepIdx > 0) applyStep(stepIdx - 1, { animate: true });
-    } else if (e.code === "Space") {
-      e.preventDefault();
-      togglePlay();
     } else if (e.key === "Escape") {
       selectedNodeId = null;
       selectedEdgeId = null;
@@ -1565,60 +1077,6 @@
       renderNodeInspector(nodeById[activeCueFocusId]);
     }
   });
-
-  // Deterministic frame renderer for smooth 24fps MP4 video generation
-  window.renderWalkthroughFrame = ({
-    stepIndex = 0,
-    prevStepIndex = 0,
-    camTransition = 1,
-    stepProgress = 0,
-    timelinePct = 0,
-    dashOffset = 0
-  }) => {
-    if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
-    if (tlAnimRaf) { cancelAnimationFrame(tlAnimRaf); tlAnimRaf = null; }
-    stopProgressLoop();
-
-    const total = DATA.walkthrough.length;
-    stepIdx = Math.max(0, Math.min(total - 1, stepIndex));
-    const st = DATA.walkthrough[stepIdx];
-    const prevSt = DATA.walkthrough[Math.max(0, Math.min(total - 1, prevStepIndex))];
-
-    $("#stepNum").textContent = `STEP ${stepIdx + 1} / ${total}`;
-    $("#stepTitle").innerHTML = fmt(st.title);
-    $("#stepDesc").innerHTML = fmt(st.summary);
-    $("#nextBtn").disabled = stepIdx === total - 1;
-    const pathEl = $("#ppicon path");
-    if (pathEl) pathEl.setAttribute("d", PAUSE_D);
-
-    const cue = resolveCue(st, stepProgress);
-    activeCueNodes = cue.nodes;
-    activeCueFocusId = cue.focus;
-    updateHighlights();
-    renderNodeInspector(nodeById[activeCueFocusId]);
-
-    const camFrom = computeStepCamera(prevSt.activeNodes, prevSt.focusNode, prevStepIndex);
-    const camTo = computeStepCamera(st.activeNodes, st.focusNode, stepIdx);
-    const ease = easeInOutCubic(Math.max(0, Math.min(1, camTransition)));
-    setVB({
-      x: camFrom.x + (camTo.x - camFrom.x) * ease,
-      y: camFrom.y + (camTo.y - camFrom.y) * ease,
-      w: camFrom.w + (camTo.w - camFrom.w) * ease,
-      h: camFrom.h + (camTo.h - camFrom.h) * ease
-    });
-
-    setTimelinePct(timelinePct);
-
-    for (const { path } of Object.values(edgeEls)) {
-      if (path.classList.contains("flow-walk")) {
-        path.style.animation = "none";
-        path.style.strokeDashoffset = `${dashOffset}`;
-      } else {
-        path.style.animation = "";
-        path.style.strokeDashoffset = "";
-      }
-    }
-  };
 
   buildGraph();
   buildTimelineMarks();
