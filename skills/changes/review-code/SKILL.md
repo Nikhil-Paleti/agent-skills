@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Review a code change - a PR, diff or patch - for whether it is correct, easy to follow, consistent with the codebase and worth having, write comments that help the author, and check the change description. Use when asked to review a PR or diff, before sending your own change for review, or when replying to review comments. Hands tests to review-tests and docs to review-docs.
+description: Review a code change - a PR, diff or patch - for whether it is correct, easy to follow, consistent with the codebase and worth having, check the change description, and give the user a review with findings and suggested wording they can use. Use when asked to review a PR or diff, before sending your own change for review, or when working through review comments. Hands tests to review-tests and docs to review-docs.
 ---
 
 # Review Code
@@ -20,7 +20,7 @@ surrounding code to know what the change touches.
   existing helper, library or flag that already does this.
 - **Is the design settled?** Review isn't the place to redesign. If new code
   has no agreed design and the approach looks wrong, say so once, up front,
-  before line comments.
+  before the line-by-line findings.
 
 ## What to check
 
@@ -48,8 +48,8 @@ surrounding code to know what the change touches.
 - **Bug fix or revert:** keep it narrow. Ask for unrelated clean-ups in a
   separate change, so the fix can be reverted on its own.
 - **Refactor or mechanical change:** check it keeps behavior and covers your
-  part correctly. Comment only on what's specific to this code. Raise problems
-  with the tool or script itself with whoever runs it, not on every piece.
+  part correctly. Keep findings to what's specific to this code. Note problems
+  with the tool or script itself once, for whoever runs it, not on every piece.
 
 ## Check the description
 
@@ -59,20 +59,20 @@ surrounding code to know what the change touches.
 - It matches the final code. Decisions made during review are in the
   description or in comments, since it's the record people read later.
 
-## Write comments that help
+## Word findings so they help
 
-- Comment on the code, never the person. Ask why before deciding something is
-  wrong: the author may know something you don't.
-- Mark which comments must be fixed and which are optional. Prefix optional
-  ones with "nit:" and informational ones with "FYI:".
-- When you ask for a change, give the alternative and the reason, such as
+- Write about the code, never the person. Where the author may know something
+  you don't, phrase it as a question to ask them.
+- Mark which findings must be fixed and which are optional, such as "nit" or
+  "FYI".
+- When you suggest a change, give the alternative and the reason, such as
   simpler, safer or does more. "I'd do it differently" isn't a reason.
-- When two approaches are equally good, let the author's stand.
-- Send everything in one pass, not in drips. On later rounds, don't raise new
-  requests about code that hasn't changed.
-- Say what's good when it is good, briefly.
+- When two approaches are equally good, leave the author's alone.
+- Cover everything in one review, not in drips. On a later round, look only
+  at what changed.
+- Note what's good when it is good, briefly.
 
-## Write the review
+## Give the review to the user
 
 Start with a verdict: approve, approve once nits are fixed, or changes needed.
 Then group findings:
@@ -82,13 +82,14 @@ Then group findings:
 - **Should fix:** hard to follow, inconsistent, needless code.
 - **Nits:** optional polish.
 
-For each finding give file:line, the problem in one sentence and the concrete
-fix. Say which findings you checked by running something and which come from
-reading. Don't rewrite the change unless asked; offer to.
+For each finding give file:line, the problem in one sentence, the concrete fix
+and a short suggested comment the user can paste or adapt. Say which findings
+you checked by running something and which come from reading. Don't rewrite
+the change unless asked; offer to.
 
 ## Your own change
 
 Before you ask for review, review your diff as above, run the tests and
-linters, and write the description. When comments come back, treat each as a
-to-do: fix it, or reply with why not and an alternative. Leave a thread open
-until the reviewer agrees, and update the description if the change moved.
+linters, and write the description. When review comments come back, treat
+each as a to-do: fix it, or tell the user why not and suggest an alternative.
+Update the description if the change moved.
