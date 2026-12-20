@@ -6,6 +6,7 @@ export const BRANCH = "master";
 // Folder names shown as group titles. Unlisted folders are title-cased.
 const GROUP_TITLES: Record<string, string> = {
   pstack: "From pstack",
+  google: "From Google",
 };
 
 // Names used by the site's own pages, so no skill can have them.

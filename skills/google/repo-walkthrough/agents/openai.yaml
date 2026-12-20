@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repo Walkthrough"
+  short_description: "Turn a repo or diff into a clickable architecture map"
+  default_prompt: "Use $repo-walkthrough to build an interactive architecture walkthrough website for this repository."

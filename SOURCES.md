@@ -179,6 +179,14 @@ These describe practice at one large company. The skills apply them as
 defaults, scaled down for small projects; the exact skill split (rules,
 pick-a-test, then one skill per kind) is our design.
 
+## Architecture walkthroughs
+
+- [Google: repo-walkthrough](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough)
+  (Apache-2.0, in [GoogleCloudPlatform/devrel-demos](https://github.com/GoogleCloudPlatform/devrel-demos)):
+  analyzes a repository or git diff, has the agent curate key files into layers
+  and write a step-by-step tour, then builds an interactive architecture map.
+  Our copy keeps its analyzer, data schema and viewer.
+
 ## Interpretation
 
 Use explanation-led and practice-led workflows as complementary defaults.
