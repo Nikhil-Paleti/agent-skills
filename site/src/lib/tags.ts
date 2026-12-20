@@ -47,6 +47,9 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
   "review-code": ["code review", "coding"],
   "split-change": ["planning", "coding"],
 
+  // tools/
+  "search-code": ["onboarding", "debugging", "coding"],
+
   // pstack/
   bro: ["communication"],
   "in-your-own-words": ["communication", "planning"],

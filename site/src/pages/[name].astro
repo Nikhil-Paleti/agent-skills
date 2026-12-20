@@ -23,6 +23,7 @@ const sourceLabel = skill.credit?.source?.replace(/^https?:\/\/(www\.)?/, "");
       {skill.tags.map((t) => <a class="badge tag-link" href={`/?tag=${tagSlug(t)}`}>{t}</a>)}
       {skill.credit && <span class="badge">{skill.credit.label}</span>}
       {skill.manualOnly && <span class="badge">Runs only when invoked</span>}
+      {skill.compatibility && <span class="badge">{skill.compatibility}</span>}
       {skill.credit?.license && <span class="badge">{skill.credit.license}</span>}
     </div>
   </div>

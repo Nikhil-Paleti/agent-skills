@@ -14,6 +14,7 @@ const skills = defineCollection({
     name: z.string(),
     description: z.string(),
     "disable-model-invocation": z.boolean().optional(),
+    compatibility: z.string().max(500).optional(),
     metadata: z
       .looseObject({
         source: z.url().optional(),

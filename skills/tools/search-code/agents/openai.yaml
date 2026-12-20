@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Code"
+  short_description: "Search code with Scout, or rg when it isn't installed"
+  default_prompt: "Use $search-code to find where this is defined and who calls it."

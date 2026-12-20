@@ -16,6 +16,8 @@ export type Skill = {
   path: string;
   githubUrl: string;
   manualOnly: boolean;
+  /** What the skill needs to run, from the compatibility field. */
+  compatibility?: string;
   /** What the skill is for, from tags.ts, in TAGS order. */
   tags: Tag[];
   credit?: Credit;
@@ -40,6 +42,7 @@ export async function getSkills(): Promise<Skill[]> {
       path,
       githubUrl: `${REPO}/blob/${BRANCH}/${path}`,
       manualOnly: entry.data["disable-model-invocation"] === true,
+      compatibility: entry.data.compatibility,
       tags: TAGS.filter((t) => tags.includes(t)),
       credit: CREDITS[name],
     };
