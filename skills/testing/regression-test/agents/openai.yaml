@@ -1,0 +1,4 @@
+interface:
+  display_name: "Regression Test"
+  short_description: "Reproduce the bug as a failing test, then fix it"
+  default_prompt: "Use $regression-test to reproduce this bug as a failing test, then fix it."
