@@ -6,6 +6,9 @@ so a new skill shows up on the next build with no edits here.
 
 - `/` lists the skills grouped by folder, with a search box (name and
   description).
+- `/fields/` explains each setting a skill file can have, and which of
+  Claude Code, Codex and Antigravity uses it. The list is in
+  `src/lib/fields.ts`, with links to the docs it came from.
 - `/<name>/` shows one skill: its description, how to run it, its credit
   (from the `metadata` in its frontmatter) and the rendered `SKILL.md`.
 

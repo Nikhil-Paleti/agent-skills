@@ -1,0 +1,74 @@
+---
+import { Code } from "astro:components";
+import Base from "../layouts/Base.astro";
+import { CHECKED, GROUPS, SOURCES } from "../lib/fields";
+
+const description =
+  "Every setting you can put in a skill file, in one line each, and which of Claude Code, Codex and Antigravity uses it.";
+const themes = { light: "github-light", dark: "github-dark" } as const;
+const sample = `---
+name: code-review
+description: Reviews a diff for bugs. Use when asked to review code.
+disable-model-invocation: true
+---
+
+# Code review
+Steps for the agent go here.`;
+---
+
+<Base title="Skill file fields · Agent skills" description={description}>
+  <div class="page-head">
+    <h1>Skill file fields</h1>
+    <p>
+      A skill is a folder with a <code>SKILL.md</code> file. Its settings sit at the top, between two
+      <code>---</code> lines. Here's what each one does.
+    </p>
+  </div>
+
+  <div class="field-sample">
+    <Code code={sample} lang="markdown" themes={themes} />
+  </div>
+
+  {
+    GROUPS.map((g) => (
+      <section class="group" id={g.id}>
+        <h2>{g.title}</h2>
+        {g.note && <p class="group-note">{g.note}</p>}
+        <ul class="fields">
+          {g.fields.map((f) => (
+            <li class="field">
+              <div class="field-head">
+                <code class="field-name">{f.name}</code>
+                {f.tools.length > 0 && (
+                  <div class="badges">
+                    {f.tools.map((t) => (
+                      <span class="badge">{t}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div class="field-body">
+                <p>{f.what}</p>
+                <Code code={f.example} lang="yaml" themes={themes} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <section class="group sources">
+    <h2>Sources</h2>
+    <p class="group-note">Taken from each tool's own docs, checked {CHECKED}.</p>
+    <ul>
+      {
+        SOURCES.map((s) => (
+          <li>
+            <a href={s.url}>{s.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
