@@ -153,6 +153,32 @@ checks while avoiding speculative work and repeated verification without reason.
   the manual-only trigger, and adds which request to use and an explicit stop
   after the rewrite. Our wording adapts the original.
 
+## Testing
+
+- [Software Engineering at Google](https://abseil.io/resources/swe-book/html/toc.html)
+  (Winters, Manshreck and Wright, eds.; free online edition under CC BY-NC-ND 4.0):
+  [ch. 11 Testing Overview](https://abseil.io/resources/swe-book/html/ch11.html)
+  for test size versus scope, the rough 80/15/5 mix, hermetic tests, flakiness and
+  coverage; [ch. 12 Unit Testing](https://abseil.io/resources/swe-book/html/ch12.html)
+  for behaviors over methods, public APIs, state over interactions, no logic in
+  tests and DAMP over DRY; [ch. 13 Test Doubles](https://abseil.io/resources/swe-book/html/ch13.html)
+  for the real, fake, stub, interaction order; [ch. 14 Larger Testing](https://abseil.io/resources/swe-book/html/ch14.html)
+  for fidelity, failure simulation and keeping large tests few. The licence
+  allows no derivatives, so the testing skills quote nothing and copy no
+  structure or examples: they restate the ideas in original words.
+- Google Testing Blog, Testing on the Toilet:
+  [Keep Tests Focused](https://testing.googleblog.com/2018/06/testing-on-toilet-keep-tests-focused.html) (2018),
+  [Test Behaviors, Not Methods](https://testing.googleblog.com/2014/04/testing-on-toilet-test-behaviors-not.html) (2014),
+  [Don't Put Logic in Tests](https://testing.googleblog.com/2014/07/testing-on-toilet-dont-put-logic-in.html) (2014),
+  [Prefer Testing Public APIs Over Implementation-Detail Classes](https://testing.googleblog.com/2015/01/testing-on-toilet-prefer-testing-public.html) (2015),
+  [Change-Detector Tests Considered Harmful](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) (2015),
+  [Don't Mock Types You Don't Own](https://testing.googleblog.com/2020/07/testing-on-toilet-dont-mock-types-you.html) (2020),
+  [Exercise Service Call Contracts in Tests](https://testing.googleblog.com/2018/11/testing-on-toilet-exercise-service-call.html) (2018).
+
+These describe practice at one large company. The skills apply them as
+defaults, scaled down for small projects; the exact skill split (rules,
+pick-a-test, then one skill per kind) is our design.
+
 ## Interpretation
 
 Use explanation-led and practice-led workflows as complementary defaults.

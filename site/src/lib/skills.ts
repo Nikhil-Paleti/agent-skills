@@ -12,7 +12,7 @@ const GROUP_TITLES: Record<string, string> = {
 const RESERVED = ["fields"];
 
 // Groups listed first, in this order. Others follow alphabetically.
-const GROUP_ORDER = ["learning", "projects", "pstack"];
+const GROUP_ORDER = ["learning", "projects", "testing", "pstack"];
 
 export type Skill = {
   entry: CollectionEntry<"skills">;

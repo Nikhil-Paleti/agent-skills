@@ -35,6 +35,14 @@ the flat links, so skill names must be unique across all groups.
 - [start-project](skills/projects/start-project/SKILL.md): Turn a rough idea into a small, verifiable first result.
 - [do-project-task](skills/projects/do-project-task/SKILL.md): Complete a defined fix, feature, or refactor in an existing project and check the result.
 
+## Testing
+
+Built on the testing chapters of [Software Engineering at Google](https://abseil.io/resources/swe-book/html/toc.html)
+and Google's Testing on the Toilet posts, in our own words (see [SOURCES.md](SOURCES.md)).
+
+- [pick-a-test](skills/testing/pick-a-test/SKILL.md): Decide which kind of test to write, with the kinds explained in plain words.
+- [testing-rules](skills/testing/testing-rules/SKILL.md): Rules every test follows: one behavior per test, real code before mocks, no logic in tests.
+
 ## From pstack
 
 Adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
