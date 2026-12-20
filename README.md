@@ -54,3 +54,9 @@ Adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/p
 - [in-your-own-words](skills/pstack/in-your-own-words/SKILL.md): Restate a request in your own words and wait for the user to confirm it before starting. Runs only when invoked.
 - [bro](skills/pstack/bro/SKILL.md): Restate the last reply in plain words, shorter and without jargon. Runs only when invoked.
 - [sharpen](skills/pstack/sharpen/SKILL.md): Make a task deeper, not bigger, and rewrite the prompt to ask for that. Runs only when invoked.
+
+## From Google
+
+Adapted from Google's [repo-walkthrough](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough) (Apache-2.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+
+- [repo-walkthrough](skills/google/repo-walkthrough/SKILL.md): Turn a repository or git diff into an interactive architecture map you can click through.

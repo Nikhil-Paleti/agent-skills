@@ -41,3 +41,14 @@ licensed [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/),
 and on Google Testing Blog posts listed in [SOURCES.md](SOURCES.md). No text,
 figures or examples from either are reproduced here; the skills are original
 writing, credited to these sources.
+
+## repo-walkthrough
+
+Source: [GoogleCloudPlatform/devrel-demos, agents/repo-walkthrough](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough),
+commit 0b2f05e.
+
+Copyright 2026 Google LLC. Licensed under the Apache License, Version 2.0. The
+full license text is in
+[skills/google/repo-walkthrough/LICENSE](skills/google/repo-walkthrough/LICENSE).
+Each copied file keeps its original copyright and license header. Files we
+changed say so under that header.
