@@ -43,6 +43,10 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
   "write-docs": ["docs", "communication"],
   "review-docs": ["docs", "code review"],
 
+  // changes/
+  "review-code": ["code review", "coding"],
+  "split-change": ["planning", "coding"],
+
   // pstack/
   bro: ["communication"],
   "in-your-own-words": ["communication", "planning"],

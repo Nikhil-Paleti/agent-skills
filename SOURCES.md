@@ -188,6 +188,18 @@ pick-a-test, then one skill per kind) is our design.
   audience and writing reviews. write-docs and review-docs quote nothing and
   copy no structure or examples: they restate the ideas in original words.
 
+## Code review and splitting changes
+
+- [Software Engineering at Google, ch. 9 Code Review](https://abseil.io/resources/swe-book/html/ch09.html)
+  and [ch. 22 Large-Scale Changes](https://abseil.io/resources/swe-book/html/ch22.html)
+  (Winters, Manshreck and Wright, eds.; CC BY-NC-ND 4.0): correctness,
+  comprehension and consistency, small changes, change descriptions, courteous
+  one-pass comments, review by kind of change; splitting a change into pieces
+  that land and revert alone, adding new before removing old, repeatable
+  generated edits, and blocking the old pattern afterwards. review-code and
+  split-change quote nothing and copy no structure or examples: they restate
+  the ideas in original words. Stacked-PR mechanics are our addition.
+
 ## Architecture walkthroughs
 
 - [Google: repo-walkthrough](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough)

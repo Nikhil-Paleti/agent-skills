@@ -1,0 +1,4 @@
+interface:
+  display_name: "Split Change"
+  short_description: "Break a big change into small PRs that land in order"
+  default_prompt: "Use $split-change to plan small PRs for this change."
