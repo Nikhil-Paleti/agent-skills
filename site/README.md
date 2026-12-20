@@ -4,8 +4,10 @@ A small Astro site that lists every skill in this repo, for
 skills.nikhilpaleti.com. At build time it reads every `skills/**/SKILL.md`,
 so a new skill shows up on the next build with no edits here.
 
-- `/` lists the skills grouped by folder, with a search box (name and
-  description).
+- `/` lists every skill with tag filter chips and a search box (name,
+  description and tags). Each card shows its tags and, for an adapted skill,
+  where it came from ("from pstack"). `/?tag=testing` opens with a tag
+  picked.
 - `/fields/` explains each setting a skill file can have, and which of
   Claude Code, Codex and Antigravity uses it. The list is in
   `src/lib/fields.ts`, with links to the docs it came from.
@@ -25,5 +27,9 @@ npm run build   # static files in site/dist
 
 Deploy: [deploy/README.md](deploy/README.md).
 
-Group titles and order are set in `src/lib/skills.ts`. Skill names must be
-unique, as `install.sh` already requires; the build fails on a duplicate.
+Tags are set in `src/lib/tags.ts`, kept out of `SKILL.md` so agents don't read
+them. Every skill needs at least one tag from `TAGS` there; the build fails on
+an untagged skill or an unknown tag, so a new skill can't go live untagged.
+Repo folders only decide where files sit; the site doesn't group by them.
+Skill names must be unique, as `install.sh` already requires; the build fails
+on a duplicate.

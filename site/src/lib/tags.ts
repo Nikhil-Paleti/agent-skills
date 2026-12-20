@@ -1,0 +1,53 @@
+// Tags for every skill, keyed by skill name. They say what a skill is for,
+// so the site can list a skill under each use. They live here, not in each
+// SKILL.md, so agents that load a skill never read them.
+//
+// Every skill needs at least one tag, and every tag must be in TAGS. The
+// build fails otherwise, so a new skill can't go live untagged.
+
+/** Every tag, in the order chips and cards show them: specific uses first. */
+export const TAGS = [
+  "learning",
+  "onboarding",
+  "testing",
+  "debugging",
+  "code review",
+  "planning",
+  "coding",
+  "communication",
+  "prompting",
+] as const;
+
+export type Tag = (typeof TAGS)[number];
+
+export const SKILL_TAGS: Record<string, Tag[]> = {
+  // learning/
+  "learn-codebase": ["learning", "onboarding", "coding"],
+  "learn-concept": ["learning"],
+  "practice-concept": ["learning"],
+
+  // projects/
+  "start-project": ["planning", "coding"],
+  "do-project-task": ["coding"],
+
+  // testing/
+  "testing-rules": ["testing", "coding"],
+  "pick-a-test": ["testing", "planning"],
+  "unit-test": ["testing", "coding"],
+  "regression-test": ["testing", "debugging", "coding"],
+  "integration-test": ["testing", "coding"],
+  "review-tests": ["testing", "code review"],
+
+  // pstack/
+  bro: ["communication"],
+  "in-your-own-words": ["communication", "planning"],
+  sharpen: ["prompting", "planning"],
+
+  // google/
+  "repo-walkthrough": ["learning", "onboarding", "code review"],
+};
+
+/** URL-safe form of a tag, for ?tag= links: "code review" -> "code-review". */
+export function tagSlug(tag: string): string {
+  return tag.replace(/\s+/g, "-");
+}

@@ -1,75 +1,55 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { CREDITS, type Credit } from "./credits";
+import { SKILL_TAGS, TAGS, type Tag } from "./tags";
 
 export const REPO = "https://github.com/Nikhil-Paleti/agent-skills";
 export const BRANCH = "master";
 
-// Folder names shown as group titles. Unlisted folders are title-cased.
-const GROUP_TITLES: Record<string, string> = {
-  pstack: "From pstack",
-  google: "From Google",
-};
-
 // Names used by the site's own pages, so no skill can have them.
 const RESERVED = ["fields"];
-
-// Groups listed first, in this order. Others follow alphabetically.
-const GROUP_ORDER = ["learning", "projects", "testing", "pstack"];
 
 export type Skill = {
   entry: CollectionEntry<"skills">;
   name: string;
   description: string;
-  /** Folder path under skills/, such as "pstack" or "pstack/principles". */
-  group: string;
-  groupTitle: string;
   /** Path from the repo root, such as "skills/pstack/bro/SKILL.md". */
   path: string;
   githubUrl: string;
   manualOnly: boolean;
+  /** What the skill is for, from tags.ts, in TAGS order. */
+  tags: Tag[];
   credit?: Credit;
 };
-
-function titleCase(word: string): string {
-  return word.replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
-}
-
-export function groupTitle(group: string): string {
-  return group
-    .split("/")
-    .map((part) => GROUP_TITLES[part] ?? titleCase(part))
-    .join(" / ");
-}
-
-function groupRank(group: string): [number, string] {
-  const top = group.split("/")[0];
-  const i = GROUP_ORDER.indexOf(top);
-  return [i === -1 ? GROUP_ORDER.length : i, group];
-}
 
 export async function getSkills(): Promise<Skill[]> {
   const entries = await getCollection("skills");
   const skills = entries.map((entry): Skill => {
-    // id is "<group...>/<folder>/SKILL.md"
-    const parts = entry.id.split("/");
-    const group = parts.slice(0, -2).join("/") || "other";
+    const name = entry.data.name;
     const path = `skills/${entry.id}`;
-    const credit = CREDITS[entry.data.name];
+    const tags = SKILL_TAGS[name];
+    if (!tags || tags.length === 0) {
+      throw new Error(`Skill "${name}" (${path}) has no tags. Add it to site/src/lib/tags.ts.`);
+    }
+    for (const tag of tags) {
+      if (!TAGS.includes(tag)) throw new Error(`Skill "${name}" has tag "${tag}", which isn't in TAGS in tags.ts`);
+    }
     return {
       entry,
-      name: entry.data.name,
+      name,
       description: entry.data.description,
-      group,
-      groupTitle: groupTitle(group),
       path,
       githubUrl: `${REPO}/blob/${BRANCH}/${path}`,
       manualOnly: entry.data["disable-model-invocation"] === true,
-      credit,
+      tags: TAGS.filter((t) => tags.includes(t)),
+      credit: CREDITS[name],
     };
   });
 
   for (const name of Object.keys(CREDITS)) {
     if (!skills.some((s) => s.name === name)) throw new Error(`credits.ts names "${name}", but no skill has that name`);
+  }
+  for (const name of Object.keys(SKILL_TAGS)) {
+    if (!skills.some((s) => s.name === name)) throw new Error(`tags.ts names "${name}", but no skill has that name`);
   }
 
   const seen = new Map<string, string>();
@@ -79,22 +59,12 @@ export async function getSkills(): Promise<Skill[]> {
     if (other) throw new Error(`Duplicate skill name "${s.name}": ${other} and ${s.path}`);
     seen.set(s.name, s.path);
   }
-  return skills;
+  return skills.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Skills grouped by folder, groups in a fixed order, skills by name. */
-export function byGroup(skills: Skill[]): { group: string; title: string; skills: Skill[] }[] {
-  const groups = new Map<string, Skill[]>();
-  for (const s of skills) groups.set(s.group, [...(groups.get(s.group) ?? []), s]);
-  return [...groups.entries()]
-    .sort(([a], [b]) => {
-      const [ra, na] = groupRank(a);
-      const [rb, nb] = groupRank(b);
-      return ra - rb || na.localeCompare(nb);
-    })
-    .map(([group, list]) => ({
-      group,
-      title: groupTitle(group),
-      skills: list.sort((a, b) => a.name.localeCompare(b.name)),
-    }));
+/** Tags in TAGS order with how many skills have each, leaving out unused ones. */
+export function tagCounts(skills: Skill[]): { tag: Tag; count: number }[] {
+  return TAGS.map((tag) => ({ tag, count: skills.filter((s) => s.tags.includes(tag)).length })).filter(
+    (t) => t.count > 0,
+  );
 }

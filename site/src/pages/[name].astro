@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { BRANCH, REPO, getSkills, type Skill } from "../lib/skills";
+import { tagSlug } from "../lib/tags";
 
 export async function getStaticPaths() {
   const skills = await getSkills();
@@ -15,11 +16,12 @@ const sourceLabel = skill.credit?.source?.replace(/^https?:\/\/(www\.)?/, "");
 
 <Base title={`${skill.name} · Agent skills`} description={skill.description}>
   <div class="page-head">
-    <p class="crumbs"><a href="/">Skills</a> / {skill.groupTitle}</p>
+    <p class="crumbs"><a href="/">Skills</a></p>
     <h1 class="skill-name">{skill.name}</h1>
     <p>{skill.description}</p>
     <div class="badges">
-      <span class="badge">{skill.group}</span>
+      {skill.tags.map((t) => <a class="badge tag-link" href={`/?tag=${tagSlug(t)}`}>{t}</a>)}
+      {skill.credit && <span class="badge">{skill.credit.label}</span>}
       {skill.manualOnly && <span class="badge">Runs only when invoked</span>}
       {skill.credit?.license && <span class="badge">{skill.credit.license}</span>}
     </div>
