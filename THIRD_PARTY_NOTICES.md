@@ -30,3 +30,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Software Engineering at Google and Testing on the Toilet
+
+The testing skills (testing-rules, pick-a-test and the skills beside them in
+skills/testing) are based on ideas from
+[Software Engineering at Google](https://abseil.io/resources/swe-book/html/toc.html),
+edited by Titus Winters, Tom Manshreck and Hyrum Wright, whose online edition is
+licensed [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/),
+and on Google Testing Blog posts listed in [SOURCES.md](SOURCES.md). No text,
+figures or examples from either are reproduced here; the skills are original
+writing, credited to these sources.

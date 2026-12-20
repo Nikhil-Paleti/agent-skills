@@ -1,0 +1,4 @@
+interface:
+  display_name: "Testing Rules"
+  short_description: "Rules every test follows: focus, doubles, clarity"
+  default_prompt: "Use $testing-rules to check these tests against the shared testing rules."
