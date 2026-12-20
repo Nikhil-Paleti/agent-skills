@@ -15,11 +15,12 @@ cd agent-skills
 - **learning:** learn-codebase, learn-concept, practice-concept, repo-walkthrough
 - **onboarding:** learn-codebase, repo-walkthrough
 - **testing:** testing-rules, pick-a-test, unit-test, regression-test, integration-test, review-tests
+- **docs:** write-docs, review-docs
 - **debugging:** regression-test
-- **code review:** repo-walkthrough, review-tests
+- **code review:** repo-walkthrough, review-tests, review-docs
 - **planning:** start-project, pick-a-test, in-your-own-words, sharpen
 - **coding:** learn-codebase, start-project, do-project-task, testing-rules, unit-test, regression-test, integration-test
-- **communication:** bro, in-your-own-words
+- **communication:** bro, in-your-own-words, write-docs
 - **prompting:** sharpen
 
 ## Credits

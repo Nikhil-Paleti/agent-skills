@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Docs"
+  short_description: "Check a doc is right, fits its reader and reads clearly"
+  default_prompt: "Use $review-docs to review this doc and say what to fix or delete."

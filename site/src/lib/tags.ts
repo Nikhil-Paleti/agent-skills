@@ -10,6 +10,7 @@ export const TAGS = [
   "learning",
   "onboarding",
   "testing",
+  "docs",
   "debugging",
   "code review",
   "planning",
@@ -37,6 +38,10 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
   "regression-test": ["testing", "debugging", "coding"],
   "integration-test": ["testing", "coding"],
   "review-tests": ["testing", "code review"],
+
+  // docs/
+  "write-docs": ["docs", "communication"],
+  "review-docs": ["docs", "code review"],
 
   // pstack/
   bro: ["communication"],

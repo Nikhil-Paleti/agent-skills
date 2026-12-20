@@ -179,6 +179,15 @@ These describe practice at one large company. The skills apply them as
 defaults, scaled down for small projects; the exact skill split (rules,
 pick-a-test, then one skill per kind) is our design.
 
+## Documentation
+
+- [Software Engineering at Google, ch. 10 Documentation](https://abseil.io/resources/swe-book/html/ch10.html)
+  (Winters, Manshreck and Wright, eds.; CC BY-NC-ND 4.0): knowing the reader,
+  one job per doc, the doc types, who/what/when/where/why up top, beginning,
+  middle and end, complete/accurate/clear, deleting stale docs, and technical,
+  audience and writing reviews. write-docs and review-docs quote nothing and
+  copy no structure or examples: they restate the ideas in original words.
+
 ## Architecture walkthroughs
 
 - [Google: repo-walkthrough](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough)
