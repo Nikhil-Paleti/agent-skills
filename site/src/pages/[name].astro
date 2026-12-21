@@ -1,5 +1,8 @@
 ---
 import { render } from "astro:content";
+import { Badge } from "mica/display";
+import { Button } from "mica/inputs";
+import { PageHeader, Panel } from "mica/layout";
 import Base from "../layouts/Base.astro";
 import { BRANCH, REPO, getSkills, type Skill } from "../lib/skills";
 import { tagSlug } from "../lib/tags";
@@ -15,23 +18,25 @@ const sourceLabel = skill.credit?.source?.replace(/^https?:\/\/(www\.)?/, "");
 ---
 
 <Base title={`${skill.name} · Agent skills`} description={skill.description}>
-  <div class="page-head">
-    <p class="crumbs"><a href="/">Skills</a></p>
-    <h1 class="skill-name">{skill.name}</h1>
-    <p>{skill.description}</p>
-    <div class="badges">
-      {skill.tags.map((t) => <a class="badge tag-link" href={`/?tag=${tagSlug(t)}`}>{t}</a>)}
-      {skill.credit && <span class="badge">{skill.credit.label}</span>}
-      {skill.manualOnly && <span class="badge">Runs only when invoked</span>}
-      {skill.compatibility && <span class="badge">{skill.compatibility}</span>}
-      {skill.credit?.license && <span class="badge">{skill.credit.license}</span>}
+  <PageHeader
+    size="lg"
+    class="page-head skill-head"
+    breadcrumb={[{ label: "Skills", href: "/" }]}
+    title={skill.name}
+    description={skill.description}
+  >
+    <div class="badges" slot="below">
+      {skill.tags.map((t) => <a href={`/?tag=${tagSlug(t)}`}><Badge variant="soft">{t}</Badge></a>)}
+      {skill.credit && <Badge variant="outline">{skill.credit.label}</Badge>}
+      {skill.manualOnly && <Badge variant="outline">Runs only when invoked</Badge>}
+      {skill.compatibility && <Badge variant="outline">{skill.compatibility}</Badge>}
+      {skill.credit?.license && <Badge variant="outline">{skill.credit.license}</Badge>}
     </div>
-  </div>
+  </PageHeader>
 
   <div class="skill-layout">
     <div class="facts">
-      <section class="fact">
-        <h2>How to run it</h2>
+      <Panel class="fact" title="How to run it">
         <p>Install every skill once from a clone of the repo:</p>
         <pre><code>git clone {REPO}.git
 cd agent-skills
@@ -49,12 +54,11 @@ cd agent-skills
           <li>Claude Code: <code>/{skill.name}</code></li>
           <li>Codex: <code>${skill.name}</code></li>
         </ul>
-      </section>
+      </Panel>
 
       {
         skill.credit && (
-          <section class="fact">
-            <h2>Credit</h2>
+          <Panel class="fact" title="Credit">
             <p>
               Adapted from{" "}
               {skill.credit.source ? <a href={skill.credit.source}>{sourceLabel}</a> : "an outside source"}
@@ -65,19 +69,19 @@ cd agent-skills
               </a>
               .
             </p>
-          </section>
+          </Panel>
         )
       }
     </div>
 
-    <article class="file">
-      <div class="file-head">
-        <code>{skill.path}</code>
-        <a href={skill.githubUrl}>View on GitHub</a>
-      </div>
+    <Panel class="file" label={skill.path}>
+      <code slot="header">{skill.path}</code>
+      <Fragment slot="actions">
+        <Button variant="ghost" size="sm" href={skill.githubUrl}>View on GitHub</Button>
+      </Fragment>
       <div class="file-body mica-prose">
         <Content />
       </div>
-    </article>
+    </Panel>
   </div>
 </Base>

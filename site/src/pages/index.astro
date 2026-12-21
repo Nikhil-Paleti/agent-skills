@@ -1,4 +1,5 @@
 ---
+import { PageHeader } from "mica/layout";
 import Base from "../layouts/Base.astro";
 import { getSkills, tagCounts } from "../lib/skills";
 import { tagSlug } from "../lib/tags";
@@ -10,10 +11,12 @@ const description =
 ---
 
 <Base title="Agent skills" description={description}>
-  <div class="page-head">
-    <h1>Agent skills</h1>
-    <p>{description} {skills.length} skills. Pick a tag to see what each one is for.</p>
-  </div>
+  <PageHeader
+    size="lg"
+    class="page-head"
+    title="Agent skills"
+    description={`${description} ${skills.length} skills. Pick a tag to see what each one is for.`}
+  />
 
   <div class="search-row">
     <label for="q" class="mica-visually-hidden">Search skills</label>
