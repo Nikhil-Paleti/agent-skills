@@ -12,7 +12,7 @@
 }
 
 .site-header {
-  border-bottom: var(--mica-line-width) solid var(--mica-line);
+  border-bottom: var(--mica-line-width) solid var(--mica-outline-variant);
 }
 .site-header .page {
   display: flex;
@@ -21,8 +21,8 @@
   height: var(--mica-header-height);
 }
 .site-name {
-  font: var(--mica-type-label);
-  color: var(--mica-text);
+  font: var(--mica-type-label-large);
+  color: var(--mica-on-surface);
   text-decoration: none;
 }
 .site-nav {
@@ -30,8 +30,8 @@
   gap: var(--mica-space-4);
 }
 .site-link {
-  font: var(--mica-type-small);
-  color: var(--mica-text-2);
+  font: var(--mica-type-body-medium);
+  color: var(--mica-on-surface-variant);
 }
 
 main.page {
@@ -45,7 +45,7 @@ main.page {
   margin-bottom: var(--mica-space-8);
 }
 .page-head p {
-  color: var(--mica-text-2);
+  color: var(--mica-on-surface-variant);
   max-width: 70ch;
 }
 
@@ -54,15 +54,15 @@ main.page {
   width: 100%;
   height: var(--mica-control-md);
   padding: 0 var(--mica-space-3);
-  border: var(--mica-line-width) solid var(--mica-line-strong);
-  border-radius: var(--mica-radius-md);
+  border: var(--mica-line-width) solid var(--mica-outline);
+  border-radius: var(--mica-shape-small);
   background: var(--mica-surface);
-  color: var(--mica-text);
-  font: var(--mica-type-body);
+  color: var(--mica-on-surface);
+  font: var(--mica-type-body-medium);
   box-shadow: var(--mica-shadow-mini);
 }
 .search:hover {
-  border-color: var(--mica-line-hover);
+  border-color: var(--mica-on-surface);
 }
 .search:focus-visible {
   outline: none;
@@ -85,8 +85,8 @@ main.page {
   margin-top: var(--mica-space-8);
 }
 .group h2 {
-  font: var(--mica-type-h4);
-  color: var(--mica-text-2);
+  font: var(--mica-type-title-medium);
+  color: var(--mica-on-surface-variant);
   margin-bottom: var(--mica-space-2);
 }
 /* Skill cards: as many columns as fit, each at least 300px wide. */
@@ -104,25 +104,24 @@ main.page {
   gap: var(--mica-space-2);
   height: 100%;
   padding: var(--mica-space-4);
-  border: var(--mica-line-width) solid var(--mica-line);
-  border-radius: var(--mica-radius-lg);
+  border: var(--mica-line-width) solid var(--mica-outline-variant);
+  border-radius: var(--mica-shape-medium);
   background: var(--mica-surface);
-  box-shadow: var(--mica-shadow-card);
   color: inherit;
   text-decoration: none;
 }
 .rows a:hover {
-  border-color: var(--mica-line-hover);
+  border-color: var(--mica-on-surface);
   background: var(--mica-hover);
 }
 .rows .name {
   font-family: var(--mica-font-mono);
   font-size: var(--mica-font-size-sm);
   font-weight: var(--mica-weight-medium);
-  color: var(--mica-text);
+  color: var(--mica-on-surface);
 }
 .rows .desc {
-  color: var(--mica-text-2);
+  color: var(--mica-on-surface-variant);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 5;
@@ -130,17 +129,17 @@ main.page {
   overflow: hidden;
 }
 .empty {
-  color: var(--mica-text-3);
+  color: var(--mica-on-surface-variant);
   padding: var(--mica-space-6) 0;
 }
 
 /* Skill page */
 .crumbs {
-  font: var(--mica-type-small);
-  color: var(--mica-text-3);
+  font: var(--mica-type-body-medium);
+  color: var(--mica-on-surface-variant);
 }
 .crumbs a {
-  color: var(--mica-text-2);
+  color: var(--mica-on-surface-variant);
 }
 .skill-name {
   font-family: var(--mica-font-mono);
@@ -151,11 +150,11 @@ main.page {
   gap: var(--mica-space-2);
 }
 .badge {
-  font: var(--mica-type-caption);
+  font: var(--mica-type-body-small);
   padding: var(--mica-space-1) var(--mica-space-2);
-  border: var(--mica-line-width) solid var(--mica-line);
-  border-radius: var(--mica-radius-full);
-  color: var(--mica-text-2);
+  border: var(--mica-line-width) solid var(--mica-outline-variant);
+  border-radius: var(--mica-shape-full);
+  color: var(--mica-on-surface-variant);
 }
 
 /* Skill page: the file on the left, how to run it and credit on the right
@@ -185,12 +184,12 @@ main.page {
   min-width: 0;
 }
 .fact h2 {
-  font: var(--mica-type-h4);
+  font: var(--mica-type-title-medium);
   margin-bottom: var(--mica-space-2);
 }
 .fact p,
 .fact li {
-  color: var(--mica-text-2);
+  color: var(--mica-on-surface-variant);
 }
 .fact ul {
   padding-left: var(--mica-space-5);
@@ -201,8 +200,8 @@ main.page {
 
 .file {
   min-width: 0;
-  border: var(--mica-line-width) solid var(--mica-line);
-  border-radius: var(--mica-radius-lg);
+  border: var(--mica-line-width) solid var(--mica-outline-variant);
+  border-radius: var(--mica-shape-medium);
   background: var(--mica-surface);
 }
 .file-head {
@@ -211,16 +210,16 @@ main.page {
   align-items: center;
   gap: var(--mica-space-3);
   padding: var(--mica-space-2) var(--mica-space-4);
-  border-bottom: var(--mica-line-width) solid var(--mica-line);
-  font: var(--mica-type-small);
-  color: var(--mica-text-2);
+  border-bottom: var(--mica-line-width) solid var(--mica-outline-variant);
+  font: var(--mica-type-body-medium);
+  color: var(--mica-on-surface-variant);
 }
 .file-head code {
   overflow-wrap: anywhere;
 }
 .file-body {
   padding: var(--mica-space-5) var(--mica-space-4);
-  font: var(--mica-type-body-lg);
+  font: var(--mica-type-body-large);
 }
 /* Keep reading lines short however wide the column gets. */
 .file-body > * {
@@ -251,14 +250,14 @@ main.page {
 .field-sample pre,
 .field-body pre {
   padding: var(--mica-space-3);
-  border: var(--mica-line-width) solid var(--mica-line);
-  border-radius: var(--mica-radius-md);
-  background: var(--mica-surface);
+  border: var(--mica-line-width) solid var(--mica-outline-variant);
+  border-radius: var(--mica-shape-small);
+  background: var(--mica-surface-container-low);
   overflow-x: auto;
   font-size: var(--mica-font-size-sm);
 }
 .group-note {
-  color: var(--mica-text-2);
+  color: var(--mica-on-surface-variant);
   max-width: 70ch;
   margin-bottom: var(--mica-space-3);
 }
@@ -272,7 +271,7 @@ main.page {
   display: grid;
   gap: var(--mica-space-2);
   padding: var(--mica-space-4) 0;
-  border-top: var(--mica-line-width) solid var(--mica-line);
+  border-top: var(--mica-line-width) solid var(--mica-outline-variant);
 }
 @media (min-width: 800px) {
   .field {
@@ -288,7 +287,7 @@ main.page {
 }
 .field-name {
   font-weight: var(--mica-weight-medium);
-  color: var(--mica-text);
+  color: var(--mica-on-surface);
   overflow-wrap: anywhere;
 }
 .field-body {
@@ -297,13 +296,13 @@ main.page {
   min-width: 0;
 }
 .field-body p {
-  color: var(--mica-text-2);
+  color: var(--mica-on-surface-variant);
 }
 .sources ul {
   padding-left: var(--mica-space-5);
 }
 .sources li {
-  color: var(--mica-text-2);
+  color: var(--mica-on-surface-variant);
 }
 
 /* Tag filter chips on the home page. Pressed chip takes the accent. */
@@ -319,32 +318,32 @@ main.page {
   gap: 6px;
   height: var(--mica-control-sm);
   padding: 0 var(--mica-space-3);
-  border: var(--mica-line-width) solid var(--mica-line-strong);
-  border-radius: var(--mica-radius-full);
+  border: var(--mica-line-width) solid var(--mica-outline);
+  border-radius: var(--mica-shape-full);
   background: var(--mica-surface);
-  color: var(--mica-text-2);
-  font: var(--mica-type-small);
+  color: var(--mica-on-surface-variant);
+  font: var(--mica-type-body-medium);
   font-weight: var(--mica-weight-medium);
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--mica-duration-fast) var(--mica-ease),
-    color var(--mica-duration-fast) var(--mica-ease);
+    background-color var(--mica-duration-short2) var(--mica-easing-standard),
+    color var(--mica-duration-short2) var(--mica-easing-standard);
 }
 .chip:hover {
-  border-color: var(--mica-line-hover);
+  border-color: var(--mica-on-surface);
   background: var(--mica-hover);
-  color: var(--mica-text);
+  color: var(--mica-on-surface);
 }
 .chip:focus-visible {
   outline: var(--mica-focus-outline);
   outline-offset: var(--mica-focus-offset);
 }
 .chip[aria-pressed="true"] {
-  border-color: var(--mica-accent);
-  background: var(--mica-accent);
-  color: var(--mica-on-accent);
+  border-color: var(--mica-primary);
+  background: var(--mica-primary);
+  color: var(--mica-on-primary);
 }
 .chip-count {
   font-variant-numeric: tabular-nums;
@@ -361,22 +360,22 @@ main.page {
 }
 .rows .tag,
 .rows .from {
-  font: var(--mica-type-caption);
+  font: var(--mica-type-body-small);
   padding: 2px var(--mica-space-2);
-  border-radius: var(--mica-radius-full);
+  border-radius: var(--mica-shape-full);
 }
 .rows .tag {
-  background: var(--mica-accent-soft);
-  color: var(--mica-text-2);
+  background: var(--mica-secondary-container);
+  color: var(--mica-on-surface-variant);
 }
 .rows .from {
-  border: var(--mica-line-width) solid var(--mica-line);
-  color: var(--mica-text-3);
+  border: var(--mica-line-width) solid var(--mica-outline-variant);
+  color: var(--mica-on-surface-variant);
 }
 .tag-link {
   text-decoration: none;
 }
 .tag-link:hover {
-  border-color: var(--mica-line-hover);
-  color: var(--mica-text);
+  border-color: var(--mica-on-surface);
+  color: var(--mica-on-surface);
 }
