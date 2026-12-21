@@ -32,8 +32,10 @@
   color: var(--mica-on-surface);
   text-decoration: none;
 }
+/* The last link's text ends at the page's edge, not its button's padding. */
 .site-nav {
   display: flex;
+  margin-right: calc(-1 * var(--mica-space-3));
 }
 
 main.page {
@@ -103,6 +105,13 @@ main.page {
   display: flex;
   flex-wrap: wrap;
   gap: var(--mica-space-2);
+}
+/* A long "Needs ..." label wraps on a phone instead of being cut off. */
+.badges .mica-badge {
+  height: auto;
+  min-height: var(--mica-chip-md);
+  padding-block: 3px;
+  white-space: normal;
 }
 
 /* Skill page: the file on the left, how to run it and credit on the right
