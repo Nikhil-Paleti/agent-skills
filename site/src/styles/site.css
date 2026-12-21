@@ -58,73 +58,30 @@ main.page {
   font-family: var(--mica-font-mono);
 }
 
-/* Search */
+/* Home page: search, tag filters, then as many card columns as fit, each at
+   least 300px wide. */
 .search {
-  width: 100%;
-  height: var(--mica-control-md);
-  padding: 0 var(--mica-space-3);
-  border: var(--mica-line-width) solid var(--mica-outline);
-  border-radius: var(--mica-shape-small);
-  background: var(--mica-surface);
-  color: var(--mica-on-surface);
-  font: var(--mica-type-body-medium);
-  box-shadow: var(--mica-shadow-mini);
-}
-.search:hover {
-  border-color: var(--mica-on-surface);
-}
-.search:focus-visible {
-  outline: none;
-  box-shadow: var(--mica-focus-field);
-}
-.search-row {
-  position: relative;
   max-width: 640px;
   margin-bottom: var(--mica-space-4);
 }
-.search-row kbd {
-  position: absolute;
-  right: var(--mica-space-3);
-  top: 50%;
-  translate: 0 -50%;
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mica-space-2);
+  margin-bottom: var(--mica-space-6);
 }
-
-/* Fields-page groups and skill rows */
-.group + .group {
-  margin-top: var(--mica-space-8);
-}
-/* Skill cards: as many columns as fit, each at least 300px wide. */
-.rows {
-  list-style: none;
+.cards {
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: var(--mica-space-3);
 }
-.rows a {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mica-space-2);
-  height: 100%;
-  padding: var(--mica-space-4);
-  border: var(--mica-line-width) solid var(--mica-outline-variant);
-  border-radius: var(--mica-shape-medium);
-  background: var(--mica-surface);
-  color: inherit;
-  text-decoration: none;
-}
-.rows a:hover {
-  border-color: var(--mica-on-surface);
-  background: var(--mica-hover);
-}
-.rows .name {
+.cards .name {
+  font: var(--mica-type-title-medium);
   font-family: var(--mica-font-mono);
-  font-size: var(--mica-font-size-sm);
-  font-weight: var(--mica-weight-medium);
-  color: var(--mica-on-surface);
 }
-.rows .desc {
+.cards .desc {
   color: var(--mica-on-surface-variant);
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -132,11 +89,16 @@ main.page {
   line-clamp: 5;
   overflow: hidden;
 }
-.empty {
-  color: var(--mica-on-surface-variant);
-  padding: var(--mica-space-6) 0;
+.cards .foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mica-space-1);
+  margin-top: auto;
 }
 
+.group + .group {
+  margin-top: var(--mica-space-8);
+}
 .badges {
   display: flex;
   flex-wrap: wrap;
@@ -261,72 +223,5 @@ main.page {
   min-width: 0;
 }
 .field-body p {
-  color: var(--mica-on-surface-variant);
-}
-/* Tag filter chips on the home page. Pressed chip takes the accent. */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mica-space-2);
-  margin-bottom: var(--mica-space-6);
-}
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: var(--mica-control-sm);
-  padding: 0 var(--mica-space-3);
-  border: var(--mica-line-width) solid var(--mica-outline);
-  border-radius: var(--mica-shape-full);
-  background: var(--mica-surface);
-  color: var(--mica-on-surface-variant);
-  font: var(--mica-type-body-medium);
-  font-weight: var(--mica-weight-medium);
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color var(--mica-duration-short2) var(--mica-easing-standard),
-    color var(--mica-duration-short2) var(--mica-easing-standard);
-}
-.chip:hover {
-  border-color: var(--mica-on-surface);
-  background: var(--mica-hover);
-  color: var(--mica-on-surface);
-}
-.chip:focus-visible {
-  outline: var(--mica-focus-outline);
-  outline-offset: var(--mica-focus-offset);
-}
-.chip[aria-pressed="true"] {
-  border-color: var(--mica-primary);
-  background: var(--mica-primary);
-  color: var(--mica-on-primary);
-}
-.chip-count {
-  font-variant-numeric: tabular-nums;
-  opacity: 0.7;
-}
-
-/* Tags and source label at the bottom of each card. */
-.rows .card-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mica-space-1);
-  margin-top: auto;
-  padding-top: var(--mica-space-1);
-}
-.rows .tag,
-.rows .from {
-  font: var(--mica-type-body-small);
-  padding: 2px var(--mica-space-2);
-  border-radius: var(--mica-shape-full);
-}
-.rows .tag {
-  background: var(--mica-secondary-container);
-  color: var(--mica-on-surface-variant);
-}
-.rows .from {
-  border: var(--mica-line-width) solid var(--mica-outline-variant);
   color: var(--mica-on-surface-variant);
 }
