@@ -1,4 +1,11 @@
-/* Layout for the skills site. Colors, type and spacing all come from mica. */
+/* Layout for the skills site. Colors, type, spacing and components all come
+   from mica; what's here only places them. */
+
+/* mica draws panels without an edge, for its app frame. Here they sit on the
+   page, so they take a line. */
+:root {
+  --mica-panel-line: var(--mica-outline-variant);
+}
 
 /* Full width, with side padding that grows with the screen. */
 .page {
@@ -27,26 +34,28 @@
 }
 .site-nav {
   display: flex;
-  gap: var(--mica-space-4);
-}
-.site-link {
-  font: var(--mica-type-body-medium);
-  color: var(--mica-on-surface-variant);
 }
 
 main.page {
-  padding-top: var(--mica-space-10);
+  padding-top: var(--mica-space-4);
   padding-bottom: var(--mica-space-16);
 }
 
+/* Page titles: mica's large PageHeader, lined up with the page's own side
+   padding, with the whole description showing. */
 .page-head {
-  display: grid;
-  gap: var(--mica-space-2);
-  margin-bottom: var(--mica-space-8);
+  margin-bottom: var(--mica-space-6);
 }
-.page-head p {
-  color: var(--mica-on-surface-variant);
+.page-head .mica-page-header-bar,
+.page-head .mica-page-header-below {
+  padding-inline: 0;
+}
+.page-head .mica-page-header-description {
   max-width: 70ch;
+  white-space: normal;
+}
+.skill-head .mica-page-header-title {
+  font-family: var(--mica-font-mono);
 }
 
 /* Search */
@@ -83,11 +92,6 @@ main.page {
 /* Fields-page groups and skill rows */
 .group + .group {
   margin-top: var(--mica-space-8);
-}
-.group h2 {
-  font: var(--mica-type-title-medium);
-  color: var(--mica-on-surface-variant);
-  margin-bottom: var(--mica-space-2);
 }
 /* Skill cards: as many columns as fit, each at least 300px wide. */
 .rows {
@@ -133,28 +137,10 @@ main.page {
   padding: var(--mica-space-6) 0;
 }
 
-/* Skill page */
-.crumbs {
-  font: var(--mica-type-body-medium);
-  color: var(--mica-on-surface-variant);
-}
-.crumbs a {
-  color: var(--mica-on-surface-variant);
-}
-.skill-name {
-  font-family: var(--mica-font-mono);
-}
 .badges {
   display: flex;
   flex-wrap: wrap;
   gap: var(--mica-space-2);
-}
-.badge {
-  font: var(--mica-type-body-small);
-  padding: var(--mica-space-1) var(--mica-space-2);
-  border: var(--mica-line-width) solid var(--mica-outline-variant);
-  border-radius: var(--mica-shape-full);
-  color: var(--mica-on-surface-variant);
 }
 
 /* Skill page: the file on the left, how to run it and credit on the right
@@ -179,13 +165,8 @@ main.page {
   gap: var(--mica-space-6);
   min-width: 0;
 }
-/* Let long commands scroll inside their box instead of widening the page. */
 .fact {
   min-width: 0;
-}
-.fact h2 {
-  font: var(--mica-type-title-medium);
-  margin-bottom: var(--mica-space-2);
 }
 .fact p,
 .fact li {
@@ -195,40 +176,24 @@ main.page {
   padding-left: var(--mica-space-5);
 }
 .fact pre {
-  margin-top: var(--mica-space-2);
+  margin: var(--mica-space-2) 0;
+  overflow-x: auto;
 }
 
 .file {
   min-width: 0;
-  border: var(--mica-line-width) solid var(--mica-outline-variant);
-  border-radius: var(--mica-shape-medium);
-  background: var(--mica-surface);
 }
-.file-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--mica-space-3);
-  padding: var(--mica-space-2) var(--mica-space-4);
-  border-bottom: var(--mica-line-width) solid var(--mica-outline-variant);
-  font: var(--mica-type-body-medium);
-  color: var(--mica-on-surface-variant);
-}
-.file-head code {
+.file .mica-panel-heading code {
   overflow-wrap: anywhere;
 }
 .file-body {
-  padding: var(--mica-space-5) var(--mica-space-4);
   font: var(--mica-type-body-large);
+  letter-spacing: var(--mica-tracking-body-large);
 }
 /* Keep reading lines short however wide the column gets. */
 .file-body > * {
   max-width: 80ch;
 }
-.fact pre {
-  overflow-x: auto;
-}
-
 /* Shiki: follow the system theme, as mica does. */
 .astro-code,
 .astro-code span {
@@ -298,13 +263,6 @@ main.page {
 .field-body p {
   color: var(--mica-on-surface-variant);
 }
-.sources ul {
-  padding-left: var(--mica-space-5);
-}
-.sources li {
-  color: var(--mica-on-surface-variant);
-}
-
 /* Tag filter chips on the home page. Pressed chip takes the accent. */
 .chips {
   display: flex;
@@ -371,11 +329,4 @@ main.page {
 .rows .from {
   border: var(--mica-line-width) solid var(--mica-outline-variant);
   color: var(--mica-on-surface-variant);
-}
-.tag-link {
-  text-decoration: none;
-}
-.tag-link:hover {
-  border-color: var(--mica-on-surface);
-  color: var(--mica-on-surface);
 }

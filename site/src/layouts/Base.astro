@@ -3,6 +3,7 @@ import "mica/tokens.css";
 import "mica/base.css";
 import "mica/prose.css";
 import "../styles/site.css";
+import { Button } from "mica/inputs";
 import { REPO } from "../lib/skills";
 
 interface Props {
@@ -29,8 +30,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <div class="page">
         <a class="site-name" href="/">Agent skills</a>
         <nav class="site-nav">
-          <a class="site-link" href="/fields/">Fields</a>
-          <a class="site-link" href={REPO}>GitHub</a>
+          <Button variant="ghost" size="sm" href="/fields/">Fields</Button>
+          <Button variant="ghost" size="sm" href={REPO}>GitHub</Button>
         </nav>
       </div>
     </header>

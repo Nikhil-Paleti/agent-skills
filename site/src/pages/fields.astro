@@ -1,5 +1,7 @@
 ---
 import { Code } from "astro:components";
+import { Badge, LinkChip } from "mica/display";
+import { PageHeader, Subhead } from "mica/layout";
 import Base from "../layouts/Base.astro";
 import { CHECKED, GROUPS, SOURCES } from "../lib/fields";
 
@@ -17,13 +19,12 @@ Steps for the agent go here.`;
 ---
 
 <Base title="Skill file fields · Agent skills" description={description}>
-  <div class="page-head">
-    <h1>Skill file fields</h1>
-    <p>
-      A skill is a folder with a <code>SKILL.md</code> file. Its settings sit at the top, between two
-      <code>---</code> lines. Here's what each one does.
-    </p>
-  </div>
+  <PageHeader
+    size="lg"
+    class="page-head"
+    title="Skill file fields"
+    description="A skill is a folder with a SKILL.md file. Its settings sit at the top, between two --- lines. Here's what each one does."
+  />
 
   <div class="field-sample">
     <Code code={sample} lang="markdown" themes={themes} />
@@ -32,7 +33,7 @@ Steps for the agent go here.`;
   {
     GROUPS.map((g) => (
       <section class="group" id={g.id}>
-        <h2>{g.title}</h2>
+        <Subhead title={g.title} />
         {g.note && <p class="group-note">{g.note}</p>}
         <ul class="fields">
           {g.fields.map((f) => (
@@ -42,7 +43,7 @@ Steps for the agent go here.`;
                 {f.tools.length > 0 && (
                   <div class="badges">
                     {f.tools.map((t) => (
-                      <span class="badge">{t}</span>
+                      <Badge variant="outline">{t}</Badge>
                     ))}
                   </div>
                 )}
@@ -59,16 +60,10 @@ Steps for the agent go here.`;
   }
 
   <section class="group sources">
-    <h2>Sources</h2>
+    <Subhead title="Sources" />
     <p class="group-note">Taken from each tool's own docs, checked {CHECKED}.</p>
-    <ul>
-      {
-        SOURCES.map((s) => (
-          <li>
-            <a href={s.url}>{s.label}</a>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="badges">
+      {SOURCES.map((s) => <LinkChip href={s.url} label={s.label} />)}
+    </div>
   </section>
 </Base>
