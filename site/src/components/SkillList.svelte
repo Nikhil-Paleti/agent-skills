@@ -66,7 +66,7 @@
   label="Search skills"
   hideLabel
   type="search"
-  placeholder="Search by name or description"
+  placeholder="Search skills"
   autocomplete="off"
   spellcheck="false"
   bind:value={query}
