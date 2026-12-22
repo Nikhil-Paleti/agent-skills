@@ -28,9 +28,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#fdfcff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)" />
-    {/* A random accent on every load, set before anything is drawn. Blue without JavaScript. */}
+    {/* One accent per day, set before anything is drawn. Blue without JavaScript. */}
     <script is:inline define:vars={{ accents }}>
-      document.documentElement.dataset.micaAccent = accents[Math.floor(Math.random() * accents.length)];
+      const now = new Date();
+      const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5;
+      document.documentElement.dataset.micaAccent = accents[(day * 5) % accents.length];
     </script>
   </head>
   <body>
