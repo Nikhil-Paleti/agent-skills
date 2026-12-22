@@ -138,6 +138,7 @@ main.page {
 }
 .fact {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .fact p,
 .fact li {
