@@ -1,11 +1,10 @@
 ---
 import { PageHeader } from "mica/layout";
+import SkillList from "../components/SkillList.svelte";
 import Base from "../layouts/Base.astro";
 import { getSkills, tagCounts } from "../lib/skills";
-import { tagSlug } from "../lib/tags";
 
 const skills = await getSkills();
-const tags = tagCounts(skills);
 const description =
   "Nikhil's skills for Claude Code, Codex and Antigravity: learning, planning, coding, testing, docs and review.";
 ---
@@ -17,103 +16,9 @@ const description =
     title="Agent skills"
     description={`${description} ${skills.length} skills. Pick a tag to see what each one is for.`}
   />
-
-  <div class="search-row">
-    <label for="q" class="mica-visually-hidden">Search skills</label>
-    <input
-      id="q"
-      class="search"
-      type="search"
-      placeholder="Search by name or description"
-      autocomplete="off"
-      spellcheck="false"
-    />
-    <kbd>/</kbd>
-  </div>
-
-  <div class="chips" role="group" aria-label="Filter by tag">
-    <button type="button" class="chip" data-tag="" aria-pressed="true">
-      All <span class="chip-count">{skills.length}</span>
-    </button>
-    {
-      tags.map((t) => (
-        <button type="button" class="chip" data-tag={tagSlug(t.tag)} aria-pressed="false">
-          {t.tag} <span class="chip-count">{t.count}</span>
-        </button>
-      ))
-    }
-  </div>
-
-  <ul class="rows">
-    {
-      skills.map((s) => (
-        <li
-          data-search={`${s.name} ${s.description} ${s.tags.join(" ")}`.toLowerCase()}
-          data-tags={s.tags.map(tagSlug).join(" ")}
-        >
-          <a href={`/${s.name}/`}>
-            <span class="name">{s.name}</span>
-            <span class="desc">{s.description}</span>
-            <span class="card-foot">
-              {s.tags.map((t) => (
-                <span class="tag">{t}</span>
-              ))}
-              {s.credit && <span class="from">{s.credit.label}</span>}
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-  <p class="empty" id="empty" hidden>No skills match.</p>
+  <SkillList
+    client:load
+    skills={skills.map(({ name, description, tags, credit }) => ({ name, description, tags, source: credit?.label }))}
+    tags={tagCounts(skills)}
+  />
 </Base>
-
-<script>
-  const input = document.querySelector<HTMLInputElement>("#q")!;
-  const empty = document.querySelector<HTMLElement>("#empty")!;
-  const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
-  const rows = [...document.querySelectorAll<HTMLElement>("[data-search]")];
-
-  // The chosen tag lives in ?tag=, so a filtered list can be linked to.
-  let tag = new URLSearchParams(location.search).get("tag") ?? "";
-  if (!chips.some((c) => c.dataset.tag === tag)) tag = "";
-
-  function filter() {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const row of rows) {
-      const hit =
-        (!tag || row.dataset.tags!.split(" ").includes(tag)) &&
-        words.every((w) => row.dataset.search!.includes(w));
-      row.hidden = !hit;
-      if (hit) shown++;
-    }
-    for (const chip of chips) chip.setAttribute("aria-pressed", String(chip.dataset.tag === tag));
-    empty.hidden = shown > 0;
-  }
-
-  for (const chip of chips) {
-    chip.addEventListener("click", () => {
-      tag = chip.dataset.tag!;
-      const url = new URL(location.href);
-      if (tag) url.searchParams.set("tag", tag);
-      else url.searchParams.delete("tag");
-      history.replaceState(null, "", url);
-      filter();
-    });
-  }
-
-  input.addEventListener("input", filter);
-  document.addEventListener("keydown", (e) => {
-    const target = e.target as HTMLElement;
-    if (e.key === "/" && !target.closest("input, textarea, [contenteditable]")) {
-      e.preventDefault();
-      input.focus();
-    }
-    if (e.key === "Escape" && target === input) {
-      input.value = "";
-      filter();
-    }
-  });
-  filter();
-</script>

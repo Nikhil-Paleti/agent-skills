@@ -15,8 +15,9 @@ so a new skill shows up on the next build with no edits here.
   (from `src/lib/credits.ts`, kept out of `SKILL.md` so agents don't read it)
   and the rendered `SKILL.md`.
 
-Styles come from [mica](https://github.com/Nikhil-Paleti/mica) (tokens, base
-and prose CSS), installed from its GitHub tag.
+Styles and components come from [mica](https://github.com/Nikhil-Paleti/mica),
+installed from its GitHub tag. Its components are Svelte, rendered to plain HTML
+at build time; only the home page's search and filters run in the browser.
 
 ```sh
 cd site
