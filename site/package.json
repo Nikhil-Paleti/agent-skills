@@ -11,7 +11,7 @@
   "dependencies": {
     "@astrojs/svelte": "^9.1.7",
     "astro": "^7.5.2",
-    "mica": "github:Nikhil-Paleti/mica#v0.22.2",
+    "mica": "github:Nikhil-Paleti/mica#v0.23.5",
     "svelte": "^5.63.0"
   },
   "engines": {
