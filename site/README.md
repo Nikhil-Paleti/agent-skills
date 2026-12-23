@@ -7,9 +7,8 @@ so a new skill shows up on the next build with no edits here.
 - `/` lists every skill with tag filter chips and a search box (name,
   description and tags). Each card shows its tags. `/?tag=testing` opens with
   a tag picked.
-- `/fields/` explains each setting a skill file can have, and which of
-  Claude Code, Codex and Antigravity uses it. The list is in
-  `src/lib/fields.ts`, with links to the docs it came from.
+- `/fields/` links to the skill file docs of Claude Code, Codex and
+  Antigravity.
 - `/instructions/` shows `instructions.md` from the repo root.
 - `/<name>/` shows one skill: its description, how to run it, its credit
   (from `src/lib/credits.ts`, kept out of `SKILL.md` so agents don't read it)
