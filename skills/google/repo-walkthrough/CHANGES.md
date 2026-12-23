@@ -10,7 +10,7 @@ only:
 
 - `SKILL.md`: rewritten without narration (Gemini TTS, browser speech, cues)
   and the MP4 video mode, or their flags and prerequisites. Frontmatter and
-  `agents/openai.yaml` added.
+  `agents/openai.yaml` added, and set to run only when asked for by name.
 - `references/data-schema.md`: removed the narration, cue and audio fields and
   rules.
 - `scripts/fetch_repo.py`: removed the `--export-voice` narration export.

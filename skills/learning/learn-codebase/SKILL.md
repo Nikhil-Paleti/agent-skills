@@ -89,6 +89,9 @@ artifact request is not required. Use readable labels and keyboard-operable
 controls. Keep essential information available as text, without requiring
 animation or interaction to access it.
 
+When the user wants a clickable map of the whole repository or a diff, tell them
+to run repo-walkthrough by name; it doesn't start on its own.
+
 Do not pile up formats by default. Label illustrative values, conceptual graphs,
 and simplifications. Keep representations tied to source; a teaching sequence is
 not an execution trace, and an animated step is not evidence that code ran.

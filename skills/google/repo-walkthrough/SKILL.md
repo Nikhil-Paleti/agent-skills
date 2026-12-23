@@ -4,8 +4,9 @@ description: >-
   Turn a local repository, a public or private GitHub repository, or a git
   diff into an interactive architecture website: a layered graph of the key
   files you can click to read each file's role and code, plus a step-by-step
-  tour. Use when the user asks to visualize a codebase, map a repo's
-  architecture, or walk through a repository or a diff.
+  tour. Runs only when the user invokes it by name, such as /repo-walkthrough
+  or $repo-walkthrough; never start it on your own.
+disable-model-invocation: true
 compatibility: >-
   Needs Python 3, Node.js 20.11+ and a browser. The gh CLI is needed only for
   private GitHub repositories. No API keys.
