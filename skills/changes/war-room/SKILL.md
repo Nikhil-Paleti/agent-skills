@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 # War Room
 
-Think the change through with the user. Don't write code.
+Think the change through with the user. Don't write the change itself. Only write code to measure.
 
 Cover one side at a time. Say what you found, ask what you need, and wait for a reply before the next one.
 
-1. Impact: what the benefit is, and whether this is a meaningful change. If it isn't, say so before going further.
+1. Impact: what the benefit is, and whether this is a meaningful change. Always run code to measure it, and never go by intuition. If the change isn't meaningful, say so before going further.
 2. Code: what's there today. Find it with the search-code skill.
 3. Upstream: what feeds into this, and what it relies on.
 4. Downstream: what depends on this, and what could break.
