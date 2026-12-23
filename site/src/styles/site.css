@@ -123,7 +123,6 @@ main.page {
     align-items: start;
   }
   .skill-layout .facts {
-    order: 2;
     position: sticky;
     top: var(--mica-space-6);
   }
