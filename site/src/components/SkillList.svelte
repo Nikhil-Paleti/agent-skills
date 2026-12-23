@@ -3,8 +3,6 @@
     name: string;
     description: string;
     tags: string[];
-    /** Where an adapted skill came from: "from pstack". */
-    source?: string;
   }
 </script>
 
@@ -91,10 +89,9 @@
       <Card element="li" href={`/${skill.name}/`} label={skill.name}>
         <span class="name">{skill.name}</span>
         <span class="desc">{skill.description}</span>
-        {#if skill.tags.length || skill.source}
+        {#if skill.tags.length}
           <span class="foot">
             {#each skill.tags as t (t)}<Badge variant="soft" size="sm">{t}</Badge>{/each}
-            {#if skill.source}<Badge variant="outline" size="sm">{skill.source}</Badge>{/if}
           </span>
         {/if}
       </Card>

@@ -18,7 +18,7 @@ const description =
   />
   <SkillList
     client:load
-    skills={skills.map(({ name, description, tags, credit }) => ({ name, description, tags, source: credit?.label }))}
+    skills={skills.map(({ name, description, tags }) => ({ name, description, tags }))}
     tags={tagCounts(skills)}
   />
 </Base>
