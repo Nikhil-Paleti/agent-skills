@@ -1,9 +1,9 @@
 ---
-name: learn-concept
-description: Explain an unfamiliar technical idea or resolve a conceptual misconception through a concrete worked example. Use for understanding a mechanism, algorithm, system, or technical distinction. Answer narrow questions directly. Prefer practice-concept when the user wants exercises, quizzes, or to write the core implementation themselves; keep delegated project work in execution mode.
+name: teach
+description: Explain an unfamiliar technical idea or resolve a conceptual misconception through a concrete worked example. Use for understanding a mechanism, algorithm, system, or technical distinction. Answer narrow questions directly. Prefer the practice skill when the user wants exercises, quizzes, or to write the core implementation themselves; keep delegated project work in execution mode.
 ---
 
-# Learn a Concept
+# Teach a Concept
 
 Build a useful mental model through one small example. Infer what the user wants
 to understand or do. Keep the first response around one screen by default, with
@@ -91,7 +91,7 @@ goal: one observation, input change, or prediction grounded in the same example.
 Do not append a quiz or "shall I continue?" to every turn. Respect exploration
 without testing. A clear explanation alone does not prove understanding.
 
-When the user wants to try, move to practice-concept if available, carrying the
+When the user wants to try, move to the practice skill if available, carrying the
 goal, worked example, relevant prerequisite, and unresolved confusion forward.
 Give a nearby variation or a missing step; leave the meaningful reasoning to
 the learner and wait for their attempt. Do not reveal the solution beneath the
