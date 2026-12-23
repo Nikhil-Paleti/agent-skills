@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from "astro:content";
+import { Button } from "mica/inputs";
+import { PageHeader, Panel } from "mica/layout";
+import Base from "../layouts/Base.astro";
+import { BRANCH, REPO } from "../lib/skills";
+
+const entry = await getEntry("instructions", "instructions");
+if (!entry) throw new Error("instructions.md is missing from the repo root");
+
+// The file's own title is the page title, so it's left out of the text below.
+const { headings } = await render(entry);
+const title = headings.find((h) => h.depth === 1)?.text ?? "Instructions";
+const html = (entry.rendered?.html ?? "").replace(/<h1\b.*?<\/h1>/s, "");
+const description = "My rules for Claude Code, Codex and Antigravity.";
+---
+
+<Base title="Instructions · Agent skills" description={description}>
+  <PageHeader size="lg" class="page-head" title={title} description={description} />
+
+  <Panel class="file" label="instructions.md">
+    <code slot="header">instructions.md</code>
+    <Fragment slot="actions">
+      <Button variant="ghost" size="sm" href={`${REPO}/blob/${BRANCH}/instructions.md`}>View on GitHub</Button>
+    </Fragment>
+    <div class="file-body mica-prose" set:html={html} />
+  </Panel>
+</Base>

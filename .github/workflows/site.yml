@@ -14,10 +14,10 @@ name: Skills site
 
 on:
   pull_request:
-    paths: ["skills/**", "site/**", ".github/workflows/site.yml"]
+    paths: ["skills/**", "site/**", "instructions.md", ".github/workflows/site.yml"]
   push:
     branches: [master]
-    paths: ["skills/**", "site/**", ".github/workflows/site.yml"]
+    paths: ["skills/**", "site/**", "instructions.md", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
