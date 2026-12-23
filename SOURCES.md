@@ -79,7 +79,7 @@ Use these sources to distinguish source-backed navigation from directory summari
 and task completion from understanding. The exact learn-codebase workflow is an
 original design inference, not a validated research intervention.
 
-## Starting projects and completing tasks
+## Starting projects
 
 - [OpenAI: Best practices](https://learn.chatgpt.com/docs/learn/best-practices):
   goal, relevant context, constraints, and observable completion. Plan/interview

@@ -29,7 +29,6 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
 
   // projects/
   "start-project": ["planning", "coding"],
-  "do-project-task": ["coding"],
 
   // debugging/
   "debug-code": ["debugging", "coding"],
