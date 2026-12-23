@@ -40,6 +40,7 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
   // changes/
   "review-code": ["code review", "coding"],
   "split-change": ["planning", "coding"],
+  "war-room": ["planning"],
 
   // tools/
   "search-code": ["onboarding", "debugging", "coding"],
