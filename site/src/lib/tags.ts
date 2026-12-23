@@ -23,7 +23,6 @@ export type Tag = (typeof TAGS)[number];
 
 export const SKILL_TAGS: Record<string, Tag[]> = {
   // learning/
-  "learn-codebase": ["learning", "onboarding", "coding"],
   "learn-concept": ["learning"],
   "practice-concept": ["learning"],
 
