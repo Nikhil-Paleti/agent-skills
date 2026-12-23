@@ -164,6 +164,15 @@ checks while avoiding speculative work and repeated verification without reason.
   the manual-only trigger, and adds which request to use and an explicit stop
   after the rewrite. Our wording adapts the original.
 
+## What a change could break
+
+- [Lauren Tan: pstack blast-radius](https://github.com/backnotprop/pstack/blob/main/skills/blast-radius/SKILL.md)
+  (MIT; standalone mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)):
+  look past the callers, find the one fact that makes the change safe, and prove
+  it by running code. Our skill keeps the name, the manual-only trigger and the
+  report, drops the steps that need other pstack skills, and widens the list of
+  places a search misses. Our wording adapts the original.
+
 ## Debugging
 
 - [Matt Pocock: diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs)

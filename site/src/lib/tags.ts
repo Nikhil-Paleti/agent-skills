@@ -60,6 +60,7 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
   bro: ["communication"],
   "in-your-own-words": ["communication", "planning"],
   sharpen: ["prompting", "planning"],
+  "blast-radius": ["code review"],
 
   // google/
   "repo-walkthrough": ["learning", "onboarding", "code review"],

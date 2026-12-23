@@ -18,7 +18,7 @@ cd agent-skills
 - **docs:** write-docs, review-docs
 - **performance:** check-benchmark
 - **debugging:** debug-code, regression-test, search-code
-- **code review:** repo-walkthrough, review-code, review-tests, review-docs, check-benchmark
+- **code review:** repo-walkthrough, review-code, review-tests, review-docs, check-benchmark, blast-radius
 - **planning:** start-project, split-change, write-tests, in-your-own-words, sharpen
 - **coding:** learn-codebase, start-project, debug-code, review-code, split-change, write-tests, unit-test, regression-test, integration-test, search-code
 - **communication:** bro, in-your-own-words, write-docs
