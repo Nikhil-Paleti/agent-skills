@@ -5,7 +5,7 @@
 Source: [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)
 (standalone mirror: [backnotprop/pstack](https://github.com/backnotprop/pstack)).
 
-Skills here adapted from pstack: in-your-own-words, bro, sharpen, blast-radius,
+Skills here adapted from pstack: in-your-own-words, bro, sharpen, blast-radius, ketchup,
 check-benchmark (from benchmark-checklist), and parts of
 debug-code and learn-codebase.
 

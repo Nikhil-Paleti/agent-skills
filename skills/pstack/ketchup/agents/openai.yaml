@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ketchup"
+  short_description: "What changed since you left, and what needs you"
+  default_prompt: "Use $ketchup to catch me up on what changed since my last message and what needs me."
+policy:
+  allow_implicit_invocation: false

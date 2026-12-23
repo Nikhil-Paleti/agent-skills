@@ -21,7 +21,7 @@ cd agent-skills
 - **code review:** repo-walkthrough, review-code, review-tests, review-docs, check-benchmark, blast-radius
 - **planning:** start-project, split-change, write-tests, in-your-own-words, sharpen
 - **coding:** learn-codebase, start-project, debug-code, review-code, split-change, write-tests, unit-test, regression-test, integration-test, search-code
-- **communication:** bro, in-your-own-words, write-docs
+- **communication:** bro, in-your-own-words, ketchup, write-docs
 - **prompting:** sharpen
 
 ## Credits

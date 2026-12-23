@@ -164,6 +164,14 @@ checks while avoiding speculative work and repeated verification without reason.
   the manual-only trigger, and adds which request to use and an explicit stop
   after the rewrite. Our wording adapts the original.
 
+## Catching up
+
+- [Lauren Tan: pstack ketchup](https://github.com/backnotprop/pstack/blob/main/skills/ketchup/SKILL.md)
+  (MIT; standalone mirror of [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)):
+  what changed since the user's last message, then every decision waiting on
+  them with a pick, evidence and risk. Our skill keeps the name, the manual-only
+  trigger and that order, and is much shorter. Our wording adapts the original.
+
 ## What a change could break
 
 - [Lauren Tan: pstack blast-radius](https://github.com/backnotprop/pstack/blob/main/skills/blast-radius/SKILL.md)
