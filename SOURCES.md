@@ -153,6 +153,21 @@ checks while avoiding speculative work and repeated verification without reason.
   the manual-only trigger, and adds which request to use and an explicit stop
   after the rewrite. Our wording adapts the original.
 
+## Debugging
+
+- [Matt Pocock: diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs)
+  (MIT): build a fast command that fails on the bug before theorizing, shrink it,
+  rank guesses that make predictions, change one thing at a time, tag temporary
+  logs, then lock the bug in with a test. debug-code follows that order.
+- Lauren Tan, pstack
+  [fix root causes](https://github.com/backnotprop/pstack/blob/main/skills/principle-fix-root-causes/SKILL.md) and
+  [attack the premise](https://github.com/backnotprop/pstack/blob/main/skills/principle-attack-the-premise/SKILL.md)
+  (MIT): fix the first wrong step rather than guard the symptom, and test the
+  belief that two failed fixes shared.
+
+Our wording adapts these. Working bottom-up, turning the bug on and off to prove
+the cause, and explaining why the fix works are our additions.
+
 ## Testing
 
 - [Software Engineering at Google](https://abseil.io/resources/swe-book/html/toc.html)

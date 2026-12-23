@@ -14,6 +14,12 @@ export const CREDITS: Record<string, Credit> = {
   "in-your-own-words": { label: "from pstack", source: `${PSTACK}/in-your-own-words`, author: "Lauren Tan", license: "MIT" },
   bro: { label: "from pstack", source: `${PSTACK}/bro`, author: "Lauren Tan", license: "MIT" },
   sharpen: { label: "from pstack", source: `${PSTACK}/sharpen`, author: "Lauren Tan", license: "MIT" },
+  "debug-code": {
+    label: "from Matt Pocock",
+    source: "https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs",
+    author: "Matt Pocock",
+    license: "MIT",
+  },
   "repo-walkthrough": {
     label: "from Google",
     source: "https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough",

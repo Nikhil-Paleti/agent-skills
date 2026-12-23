@@ -1,0 +1,4 @@
+interface:
+  display_name: "Debug Code"
+  short_description: "Find the cause with fast experiments, then fix it"
+  default_prompt: "Use $debug-code to find out why this is broken, prove the cause, then fix it."

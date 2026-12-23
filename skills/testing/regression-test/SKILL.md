@@ -1,6 +1,6 @@
 ---
 name: regression-test
-description: Fix a bug test-first - reproduce it as a test that fails for the right reason, then fix it, and keep the test so the bug can't come back. Use when fixing a reported or discovered bug, or when asked for a test that guards against a past bug. Follows the shared rules in write-tests.
+description: Fix a bug test-first - reproduce it as a test that fails for the right reason, then fix it, and keep the test so the bug can't come back. Use when fixing a bug whose cause is known, or when asked for a test that guards against a past bug. If the cause isn't known, debug-code comes first. Follows the shared rules in write-tests.
 ---
 
 # Write a Regression Test
