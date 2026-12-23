@@ -1,0 +1,6 @@
+interface:
+  display_name: "War Room"
+  short_description: "Work through a change from every side before any code"
+  default_prompt: "Use $war-room to work through this change with me, one side at a time, before any code is written."
+policy:
+  allow_implicit_invocation: false

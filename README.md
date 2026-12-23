@@ -18,7 +18,7 @@ cd agent-skills
 - **docs:** write-docs, review-docs
 - **debugging:** regression-test, search-code
 - **code review:** repo-walkthrough, review-code, review-tests, review-docs
-- **planning:** split-change, write-tests, in-your-own-words, sharpen
+- **planning:** split-change, war-room, write-tests, in-your-own-words, sharpen
 - **coding:** review-code, split-change, write-tests, unit-test, regression-test, integration-test, search-code
 - **communication:** bro, in-your-own-words, write-docs
 - **prompting:** sharpen
