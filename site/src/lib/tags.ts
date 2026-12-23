@@ -1,9 +1,10 @@
-// Tags for every skill, keyed by skill name. They say what a skill is for,
+// Tags for skills, keyed by skill name. They say what a skill is for,
 // so the site can list a skill under each use. They live here, not in each
 // SKILL.md, so agents that load a skill never read them.
 //
-// Every skill needs at least one tag, and every tag must be in TAGS. The
-// build fails otherwise, so a new skill can't go live untagged.
+// Add a skill's tags in the same PR as the skill. A skill without tags still
+// builds and shows under All. The build fails on a tag that isn't in TAGS and
+// on a name here that no skill has.
 
 /** Every tag, in the order chips and cards show them: specific uses first. */
 export const TAGS = [

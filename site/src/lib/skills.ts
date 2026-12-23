@@ -18,7 +18,7 @@ export type Skill = {
   manualOnly: boolean;
   /** What the skill needs to run, from the compatibility field. */
   compatibility?: string;
-  /** What the skill is for, from tags.ts, in TAGS order. */
+  /** What the skill is for, from tags.ts, in TAGS order. Empty for an untagged skill. */
   tags: Tag[];
   credit?: Credit;
 };
@@ -28,10 +28,7 @@ export async function getSkills(): Promise<Skill[]> {
   const skills = entries.map((entry): Skill => {
     const name = entry.data.name;
     const path = `skills/${entry.id}`;
-    const tags = SKILL_TAGS[name];
-    if (!tags || tags.length === 0) {
-      throw new Error(`Skill "${name}" (${path}) has no tags. Add it to site/src/lib/tags.ts.`);
-    }
+    const tags = SKILL_TAGS[name] ?? [];
     for (const tag of tags) {
       if (!TAGS.includes(tag)) throw new Error(`Skill "${name}" has tag "${tag}", which isn't in TAGS in tags.ts`);
     }

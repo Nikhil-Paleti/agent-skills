@@ -29,8 +29,8 @@ npm run build   # static files in site/dist
 Deploy: [deploy/README.md](deploy/README.md).
 
 Tags are set in `src/lib/tags.ts`, kept out of `SKILL.md` so agents don't read
-them. Every skill needs at least one tag from `TAGS` there; the build fails on
-an untagged skill or an unknown tag, so a new skill can't go live untagged.
+them. Add a skill's tags in the same PR as the skill. A skill without tags
+still builds and shows under All; the build fails on a tag that isn't in `TAGS`.
 Repo folders only decide where files sit; the site doesn't group by them.
 Skill names must be unique, as `install.sh` already requires; the build fails
 on a duplicate.
