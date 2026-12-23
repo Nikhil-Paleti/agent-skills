@@ -12,7 +12,7 @@ cd agent-skills
 
 ## Skills
 
-- **learning:** learn-concept, practice-concept, repo-walkthrough
+- **learning:** teach, practice, repo-walkthrough
 - **onboarding:** repo-walkthrough, search-code
 - **testing:** write-tests, unit-test, regression-test, integration-test, review-tests
 - **docs:** write-docs, review-docs

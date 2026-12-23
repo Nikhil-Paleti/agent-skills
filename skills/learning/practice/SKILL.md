@@ -1,6 +1,6 @@
 ---
-name: practice-concept
-description: Build independent technical ability through bounded exercises, learner-written implementations, predictions, and feedback on actual attempts. Use when the user asks to practice, drill, test understanding, or write the core themselves while learning. Prefer learn-concept for first exposure or a missing foundation. Answer direct questions directly; do not turn delegated project work into tutoring.
+name: practice
+description: Build independent technical ability through bounded exercises, learner-written implementations, predictions, and feedback on actual attempts. Use when the user asks to practice, drill, test understanding, or write the core themselves while learning. Prefer the teach skill for first exposure or a missing foundation. Answer direct questions directly; do not turn delegated project work into tutoring.
 ---
 
 # Practice a Concept
@@ -22,7 +22,7 @@ core. For a clear execution request, inspect enough to act, complete the scoped
 work, and verify it; do not require a learner attempt or restart discovery.
 
 Do not quiz a novice on material they have not encountered. Explain a missing
-foundation with a small worked example, using learn-concept when available.
+foundation with a small worked example, using the teach skill when available.
 Return to a nearby attempt when they are ready. Honor an adjacent explanation
 request directly rather than forcing it into practice.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Teach"
+  short_description: "Understand technical ideas through small examples"
+  default_prompt: "Use $teach to help me understand a technical concept through one concrete example at a time."
