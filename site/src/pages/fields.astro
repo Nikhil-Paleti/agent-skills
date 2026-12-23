@@ -1,69 +1,21 @@
 ---
-import { Code } from "astro:components";
-import { Badge, LinkChip } from "mica/display";
-import { PageHeader, Subhead } from "mica/layout";
+import { LinkChip } from "mica/display";
+import { PageHeader } from "mica/layout";
 import Base from "../layouts/Base.astro";
-import { CHECKED, GROUPS, SOURCES } from "../lib/fields";
 
 const description =
-  "Every setting you can put in a skill file, in one line each, and which of Claude Code, Codex and Antigravity uses it.";
-const themes = { light: "github-light", dark: "github-dark" } as const;
-const sample = `---
-name: code-review
-description: Reviews a diff for bugs. Use when asked to review code.
-disable-model-invocation: true
----
-
-# Code review
-Steps for the agent go here.`;
+  "Fields are the settings at the top of a skill's SKILL.md file. Each tool documents its own.";
+const docs = [
+  { label: "Claude Code", url: "https://code.claude.com/docs/en/skills" },
+  { label: "Codex", url: "https://learn.chatgpt.com/docs/build-skills" },
+  { label: "Antigravity", url: "https://antigravity.google/docs/skills" },
+];
 ---
 
 <Base title="Skill file fields · Agent skills" description={description}>
-  <PageHeader
-    size="lg"
-    class="page-head"
-    title="Skill file fields"
-    description="A skill is a folder with a SKILL.md file. Its settings sit at the top, between two --- lines. Here's what each one does."
-  />
+  <PageHeader size="lg" class="page-head" title="Skill file fields" description={description} />
 
-  <div class="field-sample">
-    <Code code={sample} lang="markdown" themes={themes} />
+  <div class="badges">
+    {docs.map((d) => <LinkChip href={d.url} label={d.label} />)}
   </div>
-
-  {
-    GROUPS.map((g) => (
-      <section class="group" id={g.id}>
-        <Subhead title={g.title} />
-        {g.note && <p class="group-note">{g.note}</p>}
-        <ul class="fields">
-          {g.fields.map((f) => (
-            <li class="field">
-              <div class="field-head">
-                <code class="field-name">{f.name}</code>
-                {f.tools.length > 0 && (
-                  <div class="badges">
-                    {f.tools.map((t) => (
-                      <Badge variant="outline">{t}</Badge>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <div class="field-body">
-                <p>{f.what}</p>
-                <Code code={f.example} lang="yaml" themes={themes} />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
-
-  <section class="group sources">
-    <Subhead title="Sources" />
-    <p class="group-note">Taken from each tool's own docs, checked {CHECKED}.</p>
-    <div class="badges">
-      {SOURCES.map((s) => <LinkChip href={s.url} label={s.label} />)}
-    </div>
-  </section>
 </Base>

@@ -98,9 +98,6 @@ main.page {
   margin-top: auto;
 }
 
-.group + .group {
-  margin-top: var(--mica-space-8);
-}
 .badges {
   display: flex;
   flex-wrap: wrap;
@@ -176,62 +173,4 @@ main.page {
   .astro-code span {
     color: var(--shiki-dark) !important;
   }
-}
-
-/* Fields page: one row per field, the name on the left and what it does
-   on the right from 800px; stacked below that. */
-.field-sample {
-  max-width: 640px;
-  margin-bottom: var(--mica-space-8);
-}
-.field-sample pre,
-.field-body pre {
-  padding: var(--mica-space-3);
-  border: var(--mica-line-width) solid var(--mica-outline-variant);
-  border-radius: var(--mica-shape-small);
-  background: var(--mica-surface-container-low);
-  overflow-x: auto;
-  font-size: var(--mica-font-size-sm);
-}
-.group-note {
-  color: var(--mica-on-surface-variant);
-  max-width: 70ch;
-  margin-bottom: var(--mica-space-3);
-}
-.fields {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 960px;
-}
-.field {
-  display: grid;
-  gap: var(--mica-space-2);
-  padding: var(--mica-space-4) 0;
-  border-top: var(--mica-line-width) solid var(--mica-outline-variant);
-}
-@media (min-width: 800px) {
-  .field {
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: var(--mica-space-6);
-  }
-}
-.field-head {
-  display: grid;
-  gap: var(--mica-space-2);
-  align-content: start;
-  min-width: 0;
-}
-.field-name {
-  font-weight: var(--mica-weight-medium);
-  color: var(--mica-on-surface);
-  overflow-wrap: anywhere;
-}
-.field-body {
-  display: grid;
-  gap: var(--mica-space-2);
-  min-width: 0;
-}
-.field-body p {
-  color: var(--mica-on-surface-variant);
 }
