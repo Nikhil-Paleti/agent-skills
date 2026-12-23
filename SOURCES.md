@@ -76,8 +76,7 @@ loaded on every use. Exact skill boundaries and instructions are design judgment
   result to all repositories, engineers, or forms of AI help.
 
 Use these sources to distinguish source-backed navigation from directory summaries,
-and task completion from understanding. The exact learn-codebase workflow is an
-original design inference, not a validated research intervention.
+and task completion from understanding.
 
 ## Starting projects and completing tasks
 
