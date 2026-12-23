@@ -2,7 +2,7 @@
 // It lives here, not in each SKILL.md, so agents that load a skill never read
 // it. Keep it in step with SOURCES.md and THIRD_PARTY_NOTICES.md.
 
-// label is the short "from ..." line shown on cards and skill pages.
+// label is the short "from ..." line shown on skill pages.
 export type Credit = { label: string; source?: string; author?: string; license?: string };
 
 const PSTACK = "https://github.com/backnotprop/pstack/tree/main/skills";
