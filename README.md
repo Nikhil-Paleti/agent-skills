@@ -7,7 +7,7 @@ My skills for Claude Code, Codex and Antigravity. Browse them at [skills.nikhilp
 ```sh
 git clone https://github.com/Nikhil-Paleti/agent-skills.git
 cd agent-skills
-./install.sh   # links every skill into each agent's skills folder
+./install.sh   # links every skill and instructions.md into each agent
 ```
 
 ## Skills

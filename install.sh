@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Link every skill folder under skills/ (any depth) into each agent's flat
-# skills directory. Safe to rerun. Works with the bash that ships on macOS.
+# skills directory, and instructions.md as each agent's global instructions.
+# Safe to rerun. Works with the bash that ships on macOS.
 set -euo pipefail
 
 usage() {
@@ -11,6 +12,11 @@ Symlinks each folder that holds a SKILL.md into:
   ~/.claude/skills          Claude Code
   ~/.codex/skills           Codex
   ~/.gemini/config/skills   Google Antigravity
+
+Symlinks instructions.md to:
+  ~/.claude/CLAUDE.md       Claude Code
+  ~/.codex/AGENTS.md        Codex
+  ~/.gemini/GEMINI.md       Google Antigravity
 
 An agent is skipped when its home folder (~/.claude, ~/.codex, ~/.gemini)
 does not exist. Existing files, folders and links that point elsewhere are
@@ -39,11 +45,12 @@ IFS='
 
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 src="$repo/skills"
+instructions="$repo/instructions.md"
 
-# agent home : skills dir
-agents="$HOME/.claude:$HOME/.claude/skills
-$HOME/.codex:$HOME/.codex/skills
-$HOME/.gemini:$HOME/.gemini/config/skills"
+# agent home : skills dir : global instructions file
+agents="$HOME/.claude:$HOME/.claude/skills:$HOME/.claude/CLAUDE.md
+$HOME/.codex:$HOME/.codex/skills:$HOME/.codex/AGENTS.md
+$HOME/.gemini:$HOME/.gemini/config/skills:$HOME/.gemini/GEMINI.md"
 
 run() {
   if [ "$dry" = 1 ]; then
@@ -66,11 +73,32 @@ fi
 ours() { case "$(readlink "$1")" in "$src"/*) return 0 ;; *) return 1 ;; esac; }
 
 warned=0
-while IFS=: read -r home dir; do
+while IFS=: read -r home dir file; do
   if [ ! -d "$home" ]; then
     echo "skip $dir (no $home)"
+    echo "skip $file (no $home)"
     continue
   fi
+
+  echo "$file"
+  if [ -L "$file" ] && [ "$(readlink "$file")" = "$instructions" ]; then
+    if [ "$mode" = uninstall ]; then
+      echo "  remove $(basename "$file")"
+      run rm "$file"
+    fi
+  elif [ "$mode" = install ]; then
+    if [ -L "$file" ]; then
+      echo "  warning: $file links elsewhere; skipped" >&2
+      warned=1
+    elif [ -e "$file" ]; then
+      echo "  warning: $file already exists; skipped" >&2
+      warned=1
+    else
+      echo "  link $(basename "$file")"
+      run ln -s "$instructions" "$file"
+    fi
+  fi
+
   echo "$dir"
 
   # Remove our links: all of them on uninstall, dead ones (moved or deleted
@@ -113,5 +141,5 @@ $agents
 EOF
 
 if [ "$warned" = 1 ]; then
-  echo "Some skills were skipped; move the existing entries aside and rerun." >&2
+  echo "Some links were skipped; move the existing entries aside and rerun." >&2
 fi
