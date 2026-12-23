@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Benchmark"
+  short_description: "Make sure a speed number can be trusted"
+  default_prompt: "Use $check-benchmark to check whether this speedup is real before we report it."

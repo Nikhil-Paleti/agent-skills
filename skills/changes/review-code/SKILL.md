@@ -44,7 +44,8 @@ surrounding code to know what the change touches.
 - **New code:** solves a real problem, matches the design, has tests, runs in
   CI, and has an obvious owner.
 - **Behavior change or optimization:** is it needed? Tests cover the new
-  behavior. A speed-up comes with a measurement.
+  behavior. A speed-up comes with a measurement; judge it with the
+  check-benchmark skill.
 - **Bug fix or revert:** keep it narrow. Ask for unrelated clean-ups in a
   separate change, so the fix can be reverted on its own.
 - **Refactor or mechanical change:** check it keeps behavior and covers your

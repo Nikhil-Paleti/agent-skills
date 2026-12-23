@@ -173,6 +173,21 @@ checks while avoiding speculative work and repeated verification without reason.
 Our wording adapts these. Working bottom-up, turning the bug on and off to prove
 the cause, and explaining why the fix works are our additions.
 
+## Performance
+
+- Lauren Tan, pstack
+  [benchmark-checklist](https://github.com/backnotprop/pstack/blob/main/skills/benchmark-checklist/SKILL.md) and
+  [explain the number](https://github.com/backnotprop/pstack/blob/main/skills/principle-explain-the-number/SKILL.md)
+  (MIT): write the claim first, name the limiter, compare tuned sides, check
+  physical limits and errors, repeat and alternate runs, and confirm the work
+  happened. check-benchmark adapts these questions and adds the GPU section.
+- [PyTorch: CUDA semantics](https://docs.pytorch.org/docs/stable/notes/cuda.html):
+  asynchronous execution, so timing needs `synchronize` or timed events.
+- [NVIDIA: nvidia-smi](https://docs.nvidia.com/deploy/nvidia-smi/index.html):
+  locking clocks and the reasons clocks drop.
+- [NVIDIA: Nsight Compute profiling guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide):
+  clock control, replay and overhead.
+
 ## Testing
 
 - [Software Engineering at Google](https://abseil.io/resources/swe-book/html/toc.html)

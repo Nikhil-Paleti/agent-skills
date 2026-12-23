@@ -12,6 +12,7 @@ export const TAGS = [
   "testing",
   "docs",
   "debugging",
+  "performance",
   "code review",
   "planning",
   "coding",
@@ -32,6 +33,9 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
 
   // debugging/
   "debug-code": ["debugging", "coding"],
+
+  // performance/
+  "check-benchmark": ["performance", "code review"],
 
   // testing/
   "write-tests": ["testing", "planning", "coding"],
