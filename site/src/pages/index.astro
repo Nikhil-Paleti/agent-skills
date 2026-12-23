@@ -5,8 +5,7 @@ import Base from "../layouts/Base.astro";
 import { getSkills, tagCounts } from "../lib/skills";
 
 const skills = await getSkills();
-const description =
-  "Nikhil's skills for Claude Code, Codex and Antigravity: learning, planning, coding, testing, docs and review.";
+const description = "My skills for AI agents.";
 ---
 
 <Base title="Agent skills" description={description}>
@@ -14,7 +13,7 @@ const description =
     size="lg"
     class="page-head"
     title="Agent skills"
-    description={`${description} ${skills.length} skills. Pick a tag to see what each one is for.`}
+    description={description}
   />
   <SkillList
     client:load
