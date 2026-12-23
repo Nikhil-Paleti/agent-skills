@@ -22,7 +22,7 @@ and a code excerpt, clicking an arrow explains the connection, and Prev / Next
 (or the arrow keys, or the timeline) steps through a short guided tour.
 
 In the commands below, `<skill-dir>` is the folder that holds this `SKILL.md`,
-such as `~/.claude/skills/repo-walkthrough`, `~/.codex/skills/repo-walkthrough`
+such as `~/.claude/skills/repo-walkthrough`, `~/.agents/skills/repo-walkthrough`
 or `~/.gemini/config/skills/repo-walkthrough`. The scripts find their own
 template, so they work from a symlinked skill folder.
 
