@@ -176,8 +176,8 @@ checks while avoiding speculative work and repeated verification without reason.
   [Exercise Service Call Contracts in Tests](https://testing.googleblog.com/2018/11/testing-on-toilet-exercise-service-call.html) (2018).
 
 These describe practice at one large company. The skills apply them as
-defaults, scaled down for small projects; the exact skill split (rules,
-pick-a-test, then one skill per kind) is our design.
+defaults, scaled down for small projects; the exact skill split (write-tests
+for choosing and the shared rules, then one skill per kind) is our design.
 
 ## Documentation
 

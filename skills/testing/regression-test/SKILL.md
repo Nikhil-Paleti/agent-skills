@@ -1,12 +1,13 @@
 ---
 name: regression-test
-description: Fix a bug test-first - reproduce it as a test that fails for the right reason, then fix it, and keep the test so the bug can't come back. Use when fixing a reported or discovered bug, or when asked for a test that guards against a past bug. Follows testing-rules.
+description: Fix a bug test-first - reproduce it as a test that fails for the right reason, then fix it, and keep the test so the bug can't come back. Use when fixing a reported or discovered bug, or when asked for a test that guards against a past bug. Follows the shared rules in write-tests.
 ---
 
 # Write a Regression Test
 
 A regression test proves a bug exists, then proves it is gone, and stays to keep
-it gone. Load the testing-rules skill first; everything here adds to it.
+it gone. Load the write-tests skill first; its rules apply here, and the steps
+below add to them.
 
 ## Steps
 
@@ -16,10 +17,10 @@ it gone. Load the testing-rules skill first; everything here adds to it.
    will lock in whatever you choose.
 2. **Pick the smallest scope that shows it.** A logic bug in one unit gets a unit
    test (see unit-test). A bug in how parts fit, such as a query, a format or
-   config, gets an integration test (see integration-test).
-3. **Write the test before the fix.** Name it after the correct behavior, such as
-   `parses_dates_with_a_utc_offset`, not after the ticket. A link to the bug in a
-   comment is fine.
+   config, gets an integration test (see integration-test). Load only the one
+   you picked, and neither if a test beside the bug already shows the pattern.
+3. **Write the test before the fix.** Name it after the correct behavior, not the
+   ticket. A link to the bug in a comment is fine.
 4. **Watch it fail for the right reason.** The assertion should fail and show the
    bug's wrong value. A failure from an import, a missing fixture or broken setup
    doesn't count. If the test passes, you haven't reproduced the bug yet; don't
