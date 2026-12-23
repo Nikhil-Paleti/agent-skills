@@ -114,19 +114,3 @@ replace unavailable execution with invented results.
 
 Report what works, the evidence, and a material limitation concisely. Stop at the
 requested scope. Offer one next milestone only when useful.
-
-## Explain decisions clearly
-
-For explanatory output, aim approximately 80% toward ASD-STE100 (Simplified
-Technical English) as a flexible target, without claiming formal compliance.
-Name the actor that performs each action. Use short, direct sentences with one
-main point. Keep terms consistent. Define necessary unfamiliar technical terms
-when they matter. State conditions and consequences without losing precision.
-Apply these rules directly; no standard lookup is needed.
-
-Create a diagram or local teaching artifact proactively when it answers a real
-question, such as exposing a data boundary or comparing choices. Use available
-tools and skills. Keep labels readable, interactive controls keyboard-operable,
-and essential information in text. Label simplifications and illustrative data.
-An artifact is not evidence that the proposed system ran. Do not make a visual
-compulsory or let it replace the user's requested implementation.
