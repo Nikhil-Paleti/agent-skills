@@ -1,6 +1,6 @@
 ---
 name: start-project
-description: Turn a rough software or technical idea into the smallest useful verifiable milestone, then plan, co-build, or implement within the user's scope. Use when a new project or substantial capability still needs direction. Prefer do-project-task for an already-defined change in an existing project; preserve plan-only and learner-led intent.
+description: Turn a rough software or technical idea into the smallest useful verifiable milestone, then plan, co-build, or implement within the user's scope. Use when a new project or substantial capability still needs direction. Not for an already-defined change in an existing project; preserve plan-only and learner-led intent.
 ---
 
 # Start a Project
@@ -29,10 +29,10 @@ A request for help is not automatically a learning request. Ask about the divisi
 of work only when the distinction changes what to do next and context cannot settle
 it. Keep settled decisions when the user changes mode.
 
-For a defined fix, feature, or refactor in an existing project, proceed with
-do-project-task when available, or its bounded implementation workflow. Do not
-restart project discovery. An existing repository can still need start-project
-when the direction of a substantial new capability is unresolved.
+For a defined fix, feature, or refactor in an existing project, implement and
+verify it directly. Do not restart project discovery. An existing repository can
+still need start-project when the direction of a substantial new capability is
+unresolved.
 
 ## Ground only the constraints that matter now
 
@@ -88,8 +88,8 @@ give one meaningful task and leave room for the user's attempt at the agreed
 boundary. Bundle trivial setup with that task instead of requiring a separate
 confirmation for each setup action.
 For delegated work, carry the goal, constraints, decisions, and checks into
-implementation without a fresh interview or routine approval gate. Use
-do-project-task when available; otherwise implement and verify directly.
+implementation without a fresh interview or routine approval gate. Implement and
+verify directly.
 
 Use existing conventions and limit dependencies and files to the current result.
 Research or compare alternatives only when a real tradeoff could change the
