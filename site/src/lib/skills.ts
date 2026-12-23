@@ -6,7 +6,7 @@ export const REPO = "https://github.com/Nikhil-Paleti/agent-skills";
 export const BRANCH = "master";
 
 // Names used by the site's own pages, so no skill can have them.
-const RESERVED = ["fields", "instructions"];
+const RESERVED = ["instructions"];
 
 export type Skill = {
   entry: CollectionEntry<"skills">;
