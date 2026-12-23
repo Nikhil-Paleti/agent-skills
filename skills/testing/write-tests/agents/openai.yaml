@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Tests"
+  short_description: "Pick the kind of test, then follow the shared rules"
+  default_prompt: "Use $write-tests to pick the right kind of test for this change, then write it."

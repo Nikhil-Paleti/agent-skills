@@ -1,13 +1,13 @@
 ---
 name: integration-test
-description: Write integration tests that run real parts together - your code with a real database, file or wire format, HTTP layer, queue or another of your own modules - faking only services you don't control. Use when the risk is in wiring, queries, serialization, config or the contract between parts, or when pick-a-test chose an integration test. Follows testing-rules.
+description: Write integration tests that run real parts together - your code with a real database, file or wire format, HTTP layer, queue or another of your own modules - faking only services you don't control. Use when the risk is in wiring, queries, serialization, config or the contract between parts, or when write-tests chose an integration test. Follows write-tests.
 ---
 
 # Write an Integration Test
 
 An integration test checks that real parts work together. Its whole value is
 the real connection, so never fake the connection it is there to check. Load the
-testing-rules skill first; everything here adds to it.
+write-tests skill first; everything here adds to it.
 
 ## Steps
 

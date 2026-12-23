@@ -33,7 +33,7 @@ SOFTWARE.
 
 ## Software Engineering at Google and Testing on the Toilet
 
-The testing skills (testing-rules, pick-a-test and the skills beside them in
+The testing skills (write-tests and the skills beside it in
 skills/testing), the docs skills (write-docs and review-docs in skills/docs)
 and the change skills (review-code and split-change in skills/changes) are
 based on ideas from

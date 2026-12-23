@@ -1,12 +1,12 @@
 ---
 name: review-tests
-description: Review tests that someone else or an agent wrote - find the ones that would still pass if the code broke, test several things at once, mock the wrong thing, or are brittle or flaky, and say how to fix each. Use when reviewing a PR or diff that adds or changes tests, or when asked whether a test suite is any good. Follows testing-rules.
+description: Review tests that someone else or an agent wrote - find the ones that would still pass if the code broke, test several things at once, mock the wrong thing, or are brittle or flaky, and say how to fix each. Use when reviewing a PR or diff that adds or changes tests, or when asked whether a test suite is any good. Follows write-tests.
 ---
 
 # Review Tests
 
 Judge whether the tests would catch real bugs and stay cheap to keep. Load the
-testing-rules skill first; it is the standard you review against. Read the code
+write-tests skill first; it is the standard you review against. Read the code
 under test before the tests.
 
 ## Questions, most important first

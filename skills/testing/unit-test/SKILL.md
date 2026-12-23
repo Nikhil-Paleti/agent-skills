@@ -1,12 +1,12 @@
 ---
 name: unit-test
-description: Write unit tests for a function, class or module - one behavior per test, through the public API, with real collaborators and doubles only at outside edges like the network or clock. Use when adding or changing unit tests, or when pick-a-test chose a unit test. Follows testing-rules.
+description: Write unit tests for a function, class or module - one behavior per test, through the public API, with real collaborators and doubles only at outside edges like the network or clock. Use when adding or changing unit tests, or when write-tests chose a unit test. Follows write-tests.
 ---
 
 # Write a Unit Test
 
 A unit test checks one behavior of one unit, fast and on its own. Load the
-testing-rules skill first; everything here adds to it.
+write-tests skill first; everything here adds to it.
 
 ## Steps
 
