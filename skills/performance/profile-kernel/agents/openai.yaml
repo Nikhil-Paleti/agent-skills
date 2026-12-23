@@ -1,0 +1,4 @@
+interface:
+  display_name: "Profile Kernel"
+  short_description: "Find what limits a GPU kernel and what to try"
+  default_prompt: "Use $profile-kernel to read this Nsight Compute report and tell me what limits the kernel."

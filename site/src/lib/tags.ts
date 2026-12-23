@@ -37,6 +37,7 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
 
   // performance/
   "check-benchmark": ["performance", "code review"],
+  "profile-kernel": ["performance"],
 
   // testing/
   "write-tests": ["testing", "planning", "coding"],

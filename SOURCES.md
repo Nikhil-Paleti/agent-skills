@@ -210,6 +210,12 @@ the cause, and explaining why the fix works are our additions.
   locking clocks and the reasons clocks drop.
 - [NVIDIA: Nsight Compute profiling guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide):
   clock control, replay and overhead.
+- NVIDIA, Nsight Compute
+  [compute triage guide](https://docs.nvidia.com/nsight-compute/ComputeTriage/index.html) and
+  [command line guide](https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html):
+  the order of questions, metric names, cutoffs, stall reasons and `ncu` options
+  in profile-kernel, summarized in our words. The prediction before each change
+  and the report format are ours.
 
 ## Testing
 

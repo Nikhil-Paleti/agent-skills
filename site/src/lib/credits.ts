@@ -17,6 +17,11 @@ export const CREDITS: Record<string, Credit> = {
   ketchup: { label: "from pstack", source: `${PSTACK}/ketchup`, author: "Lauren Tan", license: "MIT" },
   "blast-radius": { label: "from pstack", source: `${PSTACK}/blast-radius`, author: "Lauren Tan", license: "MIT" },
   "check-benchmark": { label: "from pstack", source: `${PSTACK}/benchmark-checklist`, author: "Lauren Tan", license: "MIT" },
+  "profile-kernel": {
+    label: "from NVIDIA's docs",
+    source: "https://docs.nvidia.com/nsight-compute/ComputeTriage/index.html",
+    author: "NVIDIA",
+  },
   "debug-code": {
     label: "from Matt Pocock",
     source: "https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs",
