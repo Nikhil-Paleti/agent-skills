@@ -75,6 +75,11 @@ loaded on every use. Exact skill boundaries and instructions are design judgment
   and no detected comprehension gain, with ceiling effects. Do not generalize this
   result to all repositories, engineers, or forms of AI help.
 
+- [Lauren Tan: pstack why](https://github.com/backnotprop/pstack/blob/main/skills/why/SKILL.md)
+  (MIT): answer "why" from commits and pull request discussions, cite what authors
+  wrote, mark inferences, and say what the record leaves open. learn-codebase
+  adapts this for its "why" section.
+
 Use these sources to distinguish source-backed navigation from directory summaries,
 and task completion from understanding. The exact learn-codebase workflow is an
 original design inference, not a validated research intervention.

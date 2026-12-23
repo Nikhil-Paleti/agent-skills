@@ -1,6 +1,6 @@
 ---
 name: learn-codebase
-description: Help the user understand a repository, subsystem, or real behavior through a compact source-linked route and a guided code tour. Use for onboarding, architecture, execution or data flow, locating responsibilities, or understanding code before a change. Answer narrow code questions directly; do not turn learning into implementation, an exhaustive audit, or compulsory quizzing.
+description: Help the user understand a repository, subsystem, or real behavior through a compact source-linked route and a guided code tour. Use for onboarding, architecture, execution or data flow, locating responsibilities, why code is the way it is, or understanding code before a change. Answer narrow code questions directly; do not turn learning into implementation, an exhaustive audit, or compulsory quizzing.
 ---
 
 # Learn a Codebase
@@ -104,13 +104,24 @@ remote walkthroughs; recheck references after changes. Extract snippets.
 Separate what source/configuration establishes, what a test asserts, what was
 observed in a specific execution, and what remains inferred or inaccessible.
 A test covers its setup; mocked dependencies do not verify the real integration.
-Use documentation, comments, or history for design intent; otherwise label rationale
-as inference. Explain conflicts between documentation and code.
+Explain conflicts between documentation and code.
 
 Inspect wiring behind factories, registries, callbacks, or cross-repository
 boundaries when the chosen path needs it. Static callers and defaults do not
 establish runtime dispatch, selected branches, scheduling, or timing. Name the
 unverified part instead of filling it with a plausible framework story.
+
+## When the question is why
+
+Code shows what it does, not why someone chose it. Answer from the record:
+
+1. Find the commit that introduced the code and the ones that changed its
+   meaning. `git log -S'<text>' -- <file>` and `git log -L <start>,<end>:<file>`
+   see past moves and reformatting better than blame alone.
+2. Read their messages, then the pull requests, review comments and issues they
+   link to. Check comments and design docs beside the code.
+3. Say what the authors wrote, with a link to each source. Mark your own
+   reading as inference, and say plainly what the record doesn't answer.
 
 ## Pace and finish
 
