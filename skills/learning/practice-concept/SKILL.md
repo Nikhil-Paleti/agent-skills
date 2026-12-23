@@ -19,8 +19,7 @@ difficulty, or division of work.
 Distinguish learning implementation from delegating a task. Clarify an ambiguous
 "help me implement X" only when context does not settle who should write the
 core. For a clear execution request, inspect enough to act, complete the scoped
-work, and verify it; do not require a learner attempt. Use do-project-task when
-available without restarting discovery.
+work, and verify it; do not require a learner attempt or restart discovery.
 
 Do not quiz a novice on material they have not encountered. Explain a missing
 foundation with a small worked example, using learn-concept when available.
