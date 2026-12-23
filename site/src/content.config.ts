@@ -25,4 +25,9 @@ const skills = defineCollection({
   }),
 });
 
-export const collections = { skills };
+// The rules at the repo root, for /instructions/.
+const instructions = defineCollection({
+  loader: glob({ pattern: "instructions.md", base: ".." }),
+});
+
+export const collections = { skills, instructions };
