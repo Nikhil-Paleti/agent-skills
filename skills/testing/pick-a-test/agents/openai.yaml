@@ -1,4 +1,0 @@
-interface:
-  display_name: "Pick a Test"
-  short_description: "Choose the right kind of test and explain why"
-  default_prompt: "Use $pick-a-test to decide which kind of test this change needs, then write it."

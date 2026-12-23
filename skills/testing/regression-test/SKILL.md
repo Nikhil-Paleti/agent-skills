@@ -1,12 +1,12 @@
 ---
 name: regression-test
-description: Fix a bug test-first - reproduce it as a test that fails for the right reason, then fix it, and keep the test so the bug can't come back. Use when fixing a reported or discovered bug, or when asked for a test that guards against a past bug. Follows testing-rules.
+description: Fix a bug test-first - reproduce it as a test that fails for the right reason, then fix it, and keep the test so the bug can't come back. Use when fixing a reported or discovered bug, or when asked for a test that guards against a past bug. Follows write-tests.
 ---
 
 # Write a Regression Test
 
 A regression test proves a bug exists, then proves it is gone, and stays to keep
-it gone. Load the testing-rules skill first; everything here adds to it.
+it gone. Load the write-tests skill first; everything here adds to it.
 
 ## Steps
 
