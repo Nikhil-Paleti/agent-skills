@@ -27,6 +27,7 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
   "learn-codebase": ["learning", "onboarding", "coding"],
   "learn-concept": ["learning"],
   "practice-concept": ["learning"],
+  "learn-paper": ["learning"],
 
   // projects/
   "start-project": ["planning", "coding"],

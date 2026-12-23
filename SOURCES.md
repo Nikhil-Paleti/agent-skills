@@ -84,6 +84,12 @@ Use these sources to distinguish source-backed navigation from directory summari
 and task completion from understanding. The exact learn-codebase workflow is an
 original design inference, not a validated research intervention.
 
+## Learning a paper
+
+learn-paper is an original design. It leans on learn-concept for missing
+background and practice-concept for the rebuild, and on the learning sources
+above for having the learner predict, recall and attempt.
+
 ## Starting projects
 
 - [OpenAI: Best practices](https://learn.chatgpt.com/docs/learn/best-practices):

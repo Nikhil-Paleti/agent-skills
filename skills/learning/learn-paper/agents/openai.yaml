@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learn a Paper"
+  short_description: "Learn a research paper end to end, step by step"
+  default_prompt: "Use $learn-paper to teach me this paper end to end: start with the map, then one stop at a time."
