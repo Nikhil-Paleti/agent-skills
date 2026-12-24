@@ -53,6 +53,9 @@ export const SKILL_TAGS: Record<string, Tag[]> = {
 
   // google/
   "repo-walkthrough": ["learning", "onboarding", "code review"],
+
+  // nvidia/
+  "kernel-profiling": ["coding"],
 };
 
 /** URL-safe form of a tag, for ?tag= links: "code review" -> "code-review". */

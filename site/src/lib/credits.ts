@@ -17,6 +17,11 @@ export const CREDITS: Record<string, Credit> = {
     author: "Google LLC",
     license: "Apache-2.0",
   },
+  "kernel-profiling": {
+    source: "https://github.com/NVlabs/kda/tree/main/skills/kernel-profiling",
+    author: "NVIDIA Corporation & Affiliates",
+    license: "Apache-2.0",
+  },
   "write-tests": { source: `${SWE_BOOK}/toc.html`, author: SWE_EDITORS },
   "unit-test": { source: `${SWE_BOOK}/ch12.html`, author: SWE_EDITORS },
   "regression-test": { source: `${SWE_BOOK}/ch12.html`, author: SWE_EDITORS },

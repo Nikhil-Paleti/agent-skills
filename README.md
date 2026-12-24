@@ -19,7 +19,7 @@ cd agent-skills
 - **debugging:** regression-test, search-code
 - **code review:** repo-walkthrough, review-code, review-tests, review-docs
 - **planning:** split-change, war-room, write-tests, in-your-own-words, sharpen
-- **coding:** review-code, split-change, write-tests, unit-test, regression-test, integration-test, search-code
+- **coding:** review-code, split-change, write-tests, unit-test, regression-test, integration-test, search-code, kernel-profiling
 - **communication:** bro, in-your-own-words, write-docs
 - **prompting:** sharpen
 

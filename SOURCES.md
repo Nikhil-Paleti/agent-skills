@@ -208,6 +208,14 @@ defaults, scaled down for small projects; the exact skill split
   Our copy keeps its analyzer, data schema and viewer, and drops narration
   and video.
 
+## GPU kernel profiling
+
+- [NVIDIA: kernel-profiling](https://github.com/NVlabs/kda/tree/main/skills/kernel-profiling)
+  (Apache-2.0, in [NVlabs/kda](https://github.com/NVlabs/kda)): designing,
+  timing and profiling NVIDIA GPU kernels, with measured cases, code recipes and
+  scripts that read Nsight Compute reports. Our copy is unchanged and updated by
+  hand.
+
 ## Interpretation
 
 Use explanation-led and practice-led workflows as complementary defaults.

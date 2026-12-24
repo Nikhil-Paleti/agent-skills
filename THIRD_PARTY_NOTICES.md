@@ -62,6 +62,16 @@ scripts/generate_live_audio.mjs, scripts/render_video.mjs and
 scripts/render_video.sh, rewrote SKILL.md to match, and added SKILL.md
 frontmatter and agents/openai.yaml.
 
+## kernel-profiling
+
+Source: [NVlabs/kda, skills/kernel-profiling](https://github.com/NVlabs/kda/tree/main/skills/kernel-profiling),
+commit 49173300872d14cbeff0999033b877a9b7eb196d.
+
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Licensed under the Apache License, Version 2.0. The full license text is in
+[skills/nvidia/kernel-profiling/LICENSE](skills/nvidia/kernel-profiling/LICENSE).
+The files are an unchanged copy.
+
 ## Where credit lives
 
 Skill files that agents read (SKILL.md, agents/openai.yaml and the reference
