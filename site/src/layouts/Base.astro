@@ -48,5 +48,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <main class="page">
       <slot />
     </main>
+    <script>
+      // On or off, and until when: snow.json in the mica repo.
+      import { snow } from "mica/utils/snow";
+      snow();
+    </script>
   </body>
 </html>
