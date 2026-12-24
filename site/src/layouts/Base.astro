@@ -5,7 +5,9 @@ import "mica/base.css";
 import "mica/prose.css";
 import "../styles/site.css";
 import { accents } from "mica/foundations";
+import { AppMark } from "mica/icons";
 import { Button } from "mica/inputs";
+import Mark from "../assets/mark.svg";
 import { REPO } from "../lib/skills";
 
 interface Props {
@@ -26,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#fbfcff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)" />
     {/* One accent per day, set before anything is drawn. Blue without JavaScript. */}
@@ -38,7 +41,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <header class="site-header">
       <div class="page">
-        <a class="site-name" href="/">Agent skills</a>
+        <a class="site-name" href="/">
+          <AppMark name="Agent skills" size="sm" bare decorative><Mark slot="mark" /></AppMark>
+          Agent skills
+        </a>
         <nav class="site-nav">
           <Button variant="ghost" size="sm" href="/instructions/">instructions.md</Button>
           <Button variant="ghost" size="sm" href={REPO}>GitHub</Button>
