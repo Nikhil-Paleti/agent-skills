@@ -28,6 +28,9 @@
   height: var(--mica-header-height);
 }
 .site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mica-space-2);
   font: var(--mica-type-label-large);
   color: var(--mica-on-surface);
   text-decoration: none;
