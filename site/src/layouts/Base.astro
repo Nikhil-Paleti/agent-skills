@@ -37,6 +37,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5;
       document.documentElement.dataset.micaAccent = accents[(day * 5) % accents.length];
     </script>
+    <script is:inline type="module" src="https://nikhil-paleti.github.io/mica/holiday/v1.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -54,10 +55,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <main class="page">
       <slot />
     </main>
-    <script>
-      // On or off, and until when: snow.json in the mica repo.
-      import { snow } from "mica/utils/snow";
-      snow();
-    </script>
   </body>
 </html>
